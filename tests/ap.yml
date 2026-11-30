@@ -1,0 +1,3 @@
+name: sdl-errors
+dependencies:
+  sdl: {path: ..}

@@ -1,0 +1,61 @@
+header "SDL3/SDL.h"
+
+type SDL_Window
+type SDL_Renderer
+type SDL_Texture
+type SDL_Surface
+type SDL_Rect
+
+type SDL_FRect:
+    x: CFloat
+    y: CFloat
+    w: CFloat
+    h: CFloat
+
+type SDL_KeyboardEvent:
+    key: ~U32
+    repeat: ~Bool
+
+type SDL_Event:
+    type: ~U32
+    key: ~SDL_KeyboardEvent
+
+SDL_INIT_VIDEO: U32
+SDL_EVENT_QUIT: CInt
+SDL_EVENT_WINDOW_CLOSE_REQUESTED: CInt
+SDL_EVENT_WINDOW_EXPOSED: CInt
+SDL_EVENT_KEY_DOWN: CInt
+SDLK_A: U32
+SDLK_ESCAPE: U32
+SDL_SCALEMODE_NEAREST: CInt
+
+function SDL_Init(flags: U32) => Bool
+function SDL_Quit() => Void
+function SDL_ClearError() => Bool
+function SDL_GetError() => CChar@
+function SDL_getenv(name: CChar@) => CChar@
+function SDL_GetBasePath() => CChar@
+function SDL_strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
+function SDL_utf8strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
+function SDL_WaitEvent(event: ~SDL_Event@) => Bool
+function SDL_CreateWindowAndRenderer(title: CChar@, width: CInt, height: CInt, flags: U64, window: ~SDL_Window~@@, renderer: ~SDL_Renderer~@@) => Bool
+function SDL_DestroyWindow(window: ~SDL_Window@) => Void
+function SDL_DestroyRenderer(renderer: ~SDL_Renderer@) => Void
+function SDL_LoadBMP(path: CChar@) => ~SDL_Surface@
+function SDL_DestroySurface(surface: ~SDL_Surface@) => Void
+function SDL_CreateTextureFromSurface(renderer: ~SDL_Renderer@, surface: ~SDL_Surface@) => ~SDL_Texture@
+function SDL_DestroyTexture(texture: ~SDL_Texture@) => Void
+function SDL_SetTextureScaleMode(texture: ~SDL_Texture@, mode: CInt) => Bool
+function SDL_SetTextureColorMod(texture: ~SDL_Texture@, r: U8, g: U8, b: U8) => Bool
+function SDL_SetRenderScale(renderer: ~SDL_Renderer@, x: CFloat, y: CFloat) => Bool
+function SDL_SetRenderDrawColor(renderer: ~SDL_Renderer@, r: U8, g: U8, b: U8, a: U8) => Bool
+function SDL_RenderClear(renderer: ~SDL_Renderer@) => Bool
+function SDL_RenderFillRect(renderer: ~SDL_Renderer@, rect: SDL_FRect@) => Bool
+function SDL_RenderRect(renderer: ~SDL_Renderer@, rect: SDL_FRect@) => Bool
+function SDL_RenderTexture(renderer: ~SDL_Renderer@, texture: ~SDL_Texture@, src: SDL_FRect@, dst: SDL_FRect@) => Bool
+function SDL_RenderDebugText(renderer: ~SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@) => Bool
+function SDL_RenderPresent(renderer: ~SDL_Renderer@) => Bool
+
+function SDL_PushEvent(event: ~SDL_Event@) => Bool
+function SDL_RenderReadPixels(renderer: ~SDL_Renderer@, rect: SDL_Rect@) => ~SDL_Surface@
+function SDL_SaveBMP(surface: ~SDL_Surface@, path: CChar@) => Bool

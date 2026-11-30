@@ -1,6 +1,6 @@
 # sdl3-at
 
-At bindings for the SDL3 calls used by Warlock’s spell HUD. The package exposes the C names for window and renderer setup, keyboard and quit events, BMP surfaces, textures, 2D drawing, and reading rendered pixels. The At compiler checks the declarations against the installed SDL header. [Declarations](src/index.at)
+At bindings for the SDL3 calls used by Warlock’s spell HUD. Window setup, event handling, BMP loading, and rendering expose checked exceptions. The native `SDL_*` names are also available. At checks their declarations against the installed SDL header. [Checked calls](src/checked.at) · [Native declarations](src/raw.at)
 
 ## Use it
 
@@ -11,18 +11,31 @@ pkg-config --modversion sdl3
 ap add phiblade/sdl3-at
 ```
 
-This `src/main.at` checks whether SDL can initialize video and reports the native error if it fails.
+This `src/main.at` propagates a video initialization failure with `?` and prints SDL’s diagnostic at the entry point.
 
 ```text
 import sdl3 as sdl, stdio
 
-if sdl.SDL_Init(sdl.SDL_INIT_VIDEO):
+function start() => Int:
+    sdl.init(sdl.SDL_INIT_VIDEO)?
     sdl.SDL_Quit()
     0
-else:
-    stdio.fputs(sdl.SDL_GetError(), stdio.stderr)
-    stdio.fputc(b"\n", stdio.stderr)
-    1
+
+start() ?:
+    sdl.Error: (error: sdl.Error) =>
+        stdio.fputs(error.operation, stdio.stderr)
+        stdio.fputs(": ", stdio.stderr)
+        stdio.fputs(error.message, stdio.stderr)
+        stdio.fputc(b"\n", stdio.stderr)
+        1
 ```
 
 Build with `ap build` and run `./bin/main`. The binding’s manifest supplies the native SDL compiler and linker flags through pkg-config. [Manifest](ap.yml)
+
+## Error handling
+
+Each checked call uses SDL’s return value to detect failure. On failure, `sdl.Error` records the native operation name and copies up to 255 bytes of the UTF-8 message from `SDL_GetError()`. That copy survives other SDL calls during `*:` cleanup.
+
+`sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `sdl.Error`. An unset environment variable is also ordinary absence and `sdl.SDL_getenv(name)` returns a null pointer.
+
+Run the binding tests with `(cd tests && ap build && ./bin/main)`.

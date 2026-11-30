@@ -1,0 +1,43 @@
+import sdl, filter, string, stdio
+
+function missing() => Bool:
+    sdl.loadBMP("this-file-does-not-exist.bmp") ?:
+        *: sdl.raw.SDL_ClearError()
+    false
+
+function reject(data: ~Void@, event: ~sdl.SDL_Event@) => Bool: false
+function accept(data: ~Void@, event: ~sdl.SDL_Event@) => Bool: true
+
+function exercise() => Int:
+    preserved := missing() ?:
+        sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_LoadBMP") == 0 and e.message[0] != 0 and sdl.SDL_GetError()[0] == 0
+    unless preserved: 1
+    else:
+        # A missing environment variable is ordinary absence. Successful calls may leave a stale error.
+        sdl.SDL_RenderClear(0)
+        base := sdl.getBasePath()?
+        filteredEvent: ~sdl.SDL_Event := {type = U32(sdl.SDL_EVENT_QUIT)}
+        filter.SDL_SetEventFilter(reject, 0)
+        filtered := sdl.pushEvent(&filteredEvent)?
+        filter.SDL_SetEventFilter(accept, 0)
+        accepted := sdl.pushEvent(&filteredEvent)?
+        0 if base != 0 and not filtered and accepted and sdl.SDL_getenv("SDL3_AT_UNSET_TEST_VARIABLE") == 0 else 1
+
+function fillQueue() => Bool:
+    event: ~sdl.SDL_Event := {type = U32(sdl.SDL_EVENT_QUIT)}
+    for _ from 0 to 65536: sdl.pushEvent(&event)?
+    false
+
+function run() => Int:
+    sdl.init(filter.SDL_INIT_EVENTS)?
+    status := exercise()?
+    rejected := fillQueue() ?:
+        sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_PushEvent") == 0 and e.message[0] != 0
+        *: sdl.SDL_Quit()
+    status if rejected else 1
+
+run() ?:
+    sdl.Error: (e: sdl.Error) =>
+        stdio.fputs(e.operation, stdio.stderr)
+        stdio.fputs(e.message, stdio.stderr)
+        1
