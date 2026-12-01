@@ -53,3 +53,4 @@ import events.EventQuit
 import events.EventKeyDown
 import events.WindowCloseRequested
 import events.WindowExposed
+import raw.SDL_rand_bits as randomBits
