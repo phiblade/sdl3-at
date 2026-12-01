@@ -72,3 +72,5 @@ function SDL_RenderPresent(renderer: ~SDL_Renderer@) => Bool
 function SDL_PushEvent(event: ~SDL_Event@) => Bool
 function SDL_RenderReadPixels(renderer: ~SDL_Renderer@, rect: SDL_Rect@) => ~SDL_Surface@
 function SDL_SaveBMP(surface: ~SDL_Surface@, path: CChar@) => Bool
+
+function SDL_rand_bits() => U32

@@ -60,3 +60,4 @@ import raw.SDLK_R as KeyR
 import raw.SDL_PollEvent as pollEvent
 import raw.SDL_GetTicksNS as ticksNS
 import raw.SDL_DelayNS as delayNS
+import raw.SDL_rand_bits as randomBits
