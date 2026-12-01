@@ -20,3 +20,30 @@ import checked.waitEvent, checked.pushEvent, checked.loadBMP, checked.saveBMP
 import checked.createTextureFromSurface, checked.setTextureScaleMode, checked.setTextureColorMod
 import checked.setRenderScale, checked.setRenderDrawColor, checked.renderClear, checked.renderFillRect
 import checked.renderRect, checked.renderTexture, checked.renderDebugText, checked.renderPresent, checked.renderReadPixels
+
+import raw.SDL_Window as Window
+import raw.SDL_Renderer as Renderer
+import raw.SDL_Texture as Texture
+import raw.SDL_Surface as Surface
+import raw.SDL_Rect as Rect
+import raw.SDL_FRect as FRect
+import raw.SDL_Event as Event
+import raw.SDL_KeyboardEvent as KeyboardEvent
+import raw.SDL_INIT_VIDEO as InitVideo
+import raw.SDLK_A as KeyA
+import raw.SDLK_ESCAPE as KeyEscape
+import raw.SDL_SCALEMODE_NEAREST as ScaleNearest
+import raw.SDL_Quit as quit
+import raw.SDL_DestroyWindow as destroyWindow
+import raw.SDL_DestroyRenderer as destroyRenderer
+import raw.SDL_DestroyTexture as destroyTexture
+import raw.SDL_DestroySurface as destroySurface
+import raw.SDL_getenv as getEnv
+import raw.SDL_ClearError as clearError
+import raw.SDL_GetError as lastError
+import raw.SDL_strlcpy as copyString
+import raw.SDL_utf8strlcpy as copyUtf8
+import events.EventQuit
+import events.EventKeyDown
+import events.WindowCloseRequested
+import events.WindowExposed

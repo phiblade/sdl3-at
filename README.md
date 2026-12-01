@@ -1,6 +1,6 @@
 # sdl3-at
 
-At bindings for the SDL3 calls used by Warlock’s spell HUD. Window setup, event handling, BMP loading, and rendering expose checked exceptions. The native `SDL_*` names are also available. At checks their declarations against the installed SDL header. [Checked calls](src/checked.at) · [Native declarations](src/raw.at)
+At bindings for the SDL3 calls used by Warlock’s spell HUD. Window setup, event handling, BMP loading, and rendering expose checked exceptions. Use `sdl.Window`, `sdl.Event`, `sdl.EventKeyDown`, and `sdl.destroyWindow` directly. Releasing a handle and quitting SDL return `Void`. `sdl.getEnv` returns a borrowed pointer or null. The native `SDL_*` names are also available. At checks their declarations against the installed SDL header. [Checked calls](src/checked.at) · [Native declarations](src/raw.at)
 
 ## Use it
 
@@ -17,8 +17,8 @@ This `src/main.at` propagates a video initialization failure with `?` and prints
 import sdl3 as sdl, stdio
 
 function start() => Int:
-    sdl.init(sdl.SDL_INIT_VIDEO)?
-    sdl.SDL_Quit()
+    sdl.init(sdl.InitVideo)?
+    sdl.quit()
     0
 
 start() ?:
@@ -36,6 +36,6 @@ Build with `ap build` and run `./bin/main`. The binding’s manifest supplies th
 
 Each checked call uses SDL’s return value to detect failure. On failure, `sdl.Error` records the native operation name and copies up to 255 bytes of the UTF-8 message from `SDL_GetError()`. That copy survives other SDL calls during `*:` cleanup.
 
-`sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `sdl.Error`. An unset environment variable is also ordinary absence and `sdl.SDL_getenv(name)` returns a null pointer.
+`sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `sdl.Error`. An unset environment variable is also ordinary absence and `sdl.getEnv(name)` returns a null pointer.
 
 Run the binding tests with `(cd tests && ap build && ./bin/main)`.
