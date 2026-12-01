@@ -31,6 +31,12 @@ import raw.SDL_Event as Event
 import raw.SDL_KeyboardEvent as KeyboardEvent
 import raw.SDL_INIT_VIDEO as InitVideo
 import raw.SDLK_A as KeyA
+import raw.SDLK_D as KeyD
+import raw.SDLK_W as KeyW
+import raw.SDLK_S as KeyS
+import raw.SDLK_RIGHTBRACKET as KeyRightBracket
+import raw.SDLK_BACKSLASH as KeyBackslash
+import raw.SDLK_RETURN as KeyReturn
 import raw.SDLK_ESCAPE as KeyEscape
 import raw.SDL_SCALEMODE_NEAREST as ScaleNearest
 import raw.SDL_Quit as quit
