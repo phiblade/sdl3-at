@@ -74,3 +74,30 @@ function SDL_RenderReadPixels(renderer: ~SDL_Renderer@, rect: SDL_Rect@) => ~SDL
 function SDL_SaveBMP(surface: ~SDL_Surface@, path: CChar@) => Bool
 
 function SDL_rand_bits() => U32
+
+type SDL_Gamepad
+type SDL_CleanupPropertyCallback = (~Void@, ~Void@) => Void
+type SDL_VirtualJoystickDesc:
+    version: U32
+    type: U16
+    naxes: U16
+    nbuttons: U16
+
+SDL_INIT_GAMEPAD: U32
+SDL_JOYSTICK_TYPE_GAMEPAD: CInt
+function SDL_GetGamepads(count: ~CInt@) => ~U32@
+function SDL_OpenGamepad(id: U32) => ~SDL_Gamepad@
+function SDL_CloseGamepad(gamepad: ~SDL_Gamepad@) => Void
+function SDL_GetGamepadFromID(id: U32) => ~SDL_Gamepad@
+function SDL_AttachVirtualJoystick(desc: SDL_VirtualJoystickDesc@) => U32
+function SDL_DetachVirtualJoystick(id: U32) => Bool
+function SDL_GetKeyboardState(count: ~CInt@) => Bool@
+function SDL_GetRenderOutputSize(r: ~SDL_Renderer@, w: ~CInt@, h: ~CInt@) => Bool
+function SDL_GetTextureProperties(texture: ~SDL_Texture@) => U32
+function SDL_SetPointerPropertyWithCleanup(
+    properties: U32, name: CChar@, value: ~Void@,
+    cleanup: SDL_CleanupPropertyCallback, userdata: ~Void@
+) => Bool
+function SDL_uitoa(n: CUInt, buffer: ~CChar@, radix: CInt) => ~CChar@
+function SDL_strlcat(dst: ~CChar@, src: CChar@, maxlen: CSize) => CSize
+function SDL_free(p: ~Void@) => Void
