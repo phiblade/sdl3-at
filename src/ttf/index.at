@@ -1,0 +1,2 @@
+import native.TTF_Text as Text
+import native.TTF_DestroyText as destroyText

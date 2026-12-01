@@ -90,3 +90,54 @@ function renderReadPixels(renderer: ~raw.SDL_Renderer@, rect: raw.SDL_Rect@) => 
     surface := raw.SDL_RenderReadPixels(renderer, rect)
     check(surface != 0, "SDL_RenderReadPixels")?
     surface
+
+structure GamepadIds:
+    ids: ~U32@
+    count: CInt
+
+# SDL owns the allocator. Release a successful enumeration with freeGamepads.
+function getGamepads() => GamepadIds:
+    count: ~CInt := 0
+    ids := raw.SDL_GetGamepads(&count)
+    check(ids != 0, "SDL_GetGamepads")?
+    {ids, count}
+
+function freeGamepads(pads: GamepadIds) => Void:
+    raw.SDL_free(pads.ids)
+
+function openGamepad(id: U32) => ~raw.SDL_Gamepad@:
+    pad := raw.SDL_OpenGamepad(id)
+    check(pad != 0, "SDL_OpenGamepad")?
+    pad
+
+function attachVirtualJoystick(desc: raw.SDL_VirtualJoystickDesc@) => U32:
+    id := raw.SDL_AttachVirtualJoystick(desc)
+    check(id != 0, "SDL_AttachVirtualJoystick")?
+    id
+
+function detachVirtualJoystick(id: U32) => Bool:
+    check(raw.SDL_DetachVirtualJoystick(id), "SDL_DetachVirtualJoystick")?
+
+structure OutputSize:
+    width: CInt
+    height: CInt
+
+function renderOutputSize(renderer: ~raw.SDL_Renderer@) => OutputSize:
+    width: ~CInt := 0
+    height: ~CInt := 0
+    check(raw.SDL_GetRenderOutputSize(renderer, &width, &height),
+          "SDL_GetRenderOutputSize")?
+    {width, height}
+
+function textureProperties(texture: ~raw.SDL_Texture@) => U32:
+    props := raw.SDL_GetTextureProperties(texture)
+    check(props != 0, "SDL_GetTextureProperties")?
+    props
+
+function setPointerPropertyWithCleanup(
+    properties: U32, name: CChar@, value: ~Void@,
+    cleanup: raw.SDL_CleanupPropertyCallback, userdata: ~Void@
+) => Bool:
+    check(raw.SDL_SetPointerPropertyWithCleanup(properties, name, value,
+                                                cleanup, userdata),
+          "SDL_SetPointerPropertyWithCleanup")?

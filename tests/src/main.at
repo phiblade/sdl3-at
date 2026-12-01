@@ -8,10 +8,19 @@ function missing() => Bool:
 function reject(data: ~Void@, event: ~sdl.Event@) => Bool: false
 function accept(data: ~Void@, event: ~sdl.Event@) => Bool: true
 
+function invalidGamepad() => Bool:
+    sdl.openGamepad(0)?
+    false
+
 function exercise() => Int:
     preserved := missing() ?:
         sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_LoadBMP") == 0 and e.message[0] != 0 and sdl.lastError()[0] == 0
-    unless preserved: 1
+    rejectedPad := invalidGamepad() ?:
+        sdl.Error: (e: sdl.Error) =>
+            string.strcmp(e.operation, "SDL_OpenGamepad") == 0
+    badSize := sdl.renderOutputSize(0) ?:
+        sdl.Error: sdl.OutputSize{-1, -1}
+    unless preserved and rejectedPad and badSize.width == -1: 1
     else:
         # A missing environment variable is ordinary absence. Successful calls may leave a stale error.
         sdl.renderClear(0) ?: sdl.Error: false

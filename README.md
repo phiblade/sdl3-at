@@ -39,3 +39,7 @@ Each checked call uses SDL’s return value to detect failure. On failure, `sdl.
 `sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `sdl.Error`. An unset environment variable is also ordinary absence and `sdl.getEnv(name)` returns a null pointer.
 
 Run the binding tests with `(cd tests && ap build && ./bin/main)`.
+
+`getGamepads()?` returns an owned list of IDs, including an empty list when no gamepads are connected. Release it with `freeGamepads`. Each successful `openGamepad(id)?` also needs a matching `closeGamepad`. `findOpenGamepad(id)` borrows a handle and returns zero when none is open.
+
+For SDL3_ttf text handles, add `sdl3-ttf` to the application's `pkg-config` list and import `sdl.ttf as ttf`. The core SDL binding requires only SDL3.

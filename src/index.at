@@ -61,3 +61,17 @@ import raw.SDL_PollEvent as pollEvent
 import raw.SDL_GetTicksNS as ticksNS
 import raw.SDL_DelayNS as delayNS
 import raw.SDL_rand_bits as randomBits
+import raw.SDL_Gamepad as Gamepad
+import raw.SDL_INIT_GAMEPAD as InitGamepad
+import raw.SDL_CloseGamepad as closeGamepad
+import raw.SDL_GetGamepadFromID as findOpenGamepad
+import raw.SDL_GetKeyboardState as keyboardState
+import raw.SDL_VirtualJoystickDesc as VirtualJoystickDesc
+import raw.SDL_JOYSTICK_TYPE_GAMEPAD as JoystickGamepad
+import raw.SDL_strlcat as appendString
+import raw.SDL_uitoa as uintToString
+import raw.SDL_CleanupPropertyCallback as CleanupProperty
+import checked.GamepadIds, checked.getGamepads, checked.freeGamepads
+import checked.openGamepad, checked.attachVirtualJoystick, checked.detachVirtualJoystick
+import checked.OutputSize, checked.renderOutputSize
+import checked.textureProperties, checked.setPointerPropertyWithCleanup
