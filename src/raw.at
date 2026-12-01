@@ -25,6 +25,10 @@ SDL_EVENT_QUIT: CInt
 SDL_EVENT_WINDOW_CLOSE_REQUESTED: CInt
 SDL_EVENT_WINDOW_EXPOSED: CInt
 SDL_EVENT_KEY_DOWN: CInt
+SDL_EVENT_KEY_UP: CInt
+SDL_EVENT_WINDOW_FOCUS_LOST: CInt
+SDLK_TAB: U32
+SDLK_R: U32
 SDLK_A: U32
 SDLK_D: U32
 SDLK_W: U32
@@ -43,6 +47,9 @@ function SDL_getenv(name: CChar@) => CChar@
 function SDL_GetBasePath() => CChar@
 function SDL_strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
 function SDL_utf8strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
+function SDL_PollEvent(event: ~SDL_Event@) => Bool
+function SDL_GetTicksNS() => U64
+function SDL_DelayNS(ns: U64) => Void
 function SDL_WaitEvent(event: ~SDL_Event@) => Bool
 function SDL_CreateWindowAndRenderer(title: CChar@, width: CInt, height: CInt, flags: U64, window: ~SDL_Window~@@, renderer: ~SDL_Renderer~@@) => Bool
 function SDL_DestroyWindow(window: ~SDL_Window@) => Void

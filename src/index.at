@@ -53,4 +53,11 @@ import events.EventQuit
 import events.EventKeyDown
 import events.WindowCloseRequested
 import events.WindowExposed
+import events.EventKeyUp
+import events.WindowFocusLost
+import raw.SDLK_TAB as KeyTab
+import raw.SDLK_R as KeyR
+import raw.SDL_PollEvent as pollEvent
+import raw.SDL_GetTicksNS as ticksNS
+import raw.SDL_DelayNS as delayNS
 import raw.SDL_rand_bits as randomBits
