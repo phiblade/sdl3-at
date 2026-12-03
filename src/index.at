@@ -1,77 +1,132 @@
 import raw
-import raw.SDL_Window, raw.SDL_Renderer, raw.SDL_Texture
-import raw.SDL_Surface, raw.SDL_Rect, raw.SDL_FRect
-import raw.SDL_KeyboardEvent, raw.SDL_Event
-import raw.SDL_INIT_VIDEO, raw.SDL_EVENT_QUIT, raw.SDL_EVENT_WINDOW_CLOSE_REQUESTED
-import raw.SDL_EVENT_WINDOW_EXPOSED, raw.SDL_EVENT_KEY_DOWN, raw.SDLK_A
-import raw.SDLK_ESCAPE, raw.SDL_SCALEMODE_NEAREST
-import raw.SDL_Init, raw.SDL_Quit, raw.SDL_GetError
-import raw.SDL_getenv, raw.SDL_GetBasePath, raw.SDL_strlcpy
-import raw.SDL_WaitEvent, raw.SDL_CreateWindowAndRenderer, raw.SDL_DestroyWindow
-import raw.SDL_DestroyRenderer, raw.SDL_LoadBMP, raw.SDL_DestroySurface
-import raw.SDL_CreateTextureFromSurface, raw.SDL_DestroyTexture, raw.SDL_SetTextureScaleMode
-import raw.SDL_SetTextureColorMod, raw.SDL_SetRenderScale, raw.SDL_SetRenderDrawColor
-import raw.SDL_RenderClear, raw.SDL_RenderFillRect, raw.SDL_RenderRect
-import raw.SDL_RenderTexture, raw.SDL_RenderDebugText, raw.SDL_RenderPresent
-import raw.SDL_PushEvent, raw.SDL_RenderReadPixels, raw.SDL_SaveBMP
-import checked.Error, checked.WindowAndRenderer
-import checked.init, checked.createWindowAndRenderer, checked.getBasePath
-import checked.waitEvent, checked.pushEvent, checked.loadBMP, checked.saveBMP
-import checked.createTextureFromSurface, checked.setTextureScaleMode, checked.setTextureColorMod
-import checked.setRenderScale, checked.setRenderDrawColor, checked.renderClear, checked.renderFillRect
-import checked.renderRect, checked.renderTexture, checked.renderDebugText, checked.renderPresent, checked.renderReadPixels
+import raw:
+    SDL_Window,
+    SDL_Renderer,
+    SDL_Texture,
+    SDL_Surface,
+    SDL_Rect,
+    SDL_FRect,
+    SDL_KeyboardEvent,
+    SDL_Event,
+    SDL_INIT_VIDEO,
+    SDL_EVENT_QUIT,
+    SDL_EVENT_WINDOW_CLOSE_REQUESTED,
+    SDL_EVENT_WINDOW_EXPOSED,
+    SDL_EVENT_KEY_DOWN,
+    SDLK_A,
+    SDLK_ESCAPE,
+    SDL_SCALEMODE_NEAREST,
+    SDL_Init,
+    SDL_Quit,
+    SDL_GetError,
+    SDL_getenv,
+    SDL_GetBasePath,
+    SDL_strlcpy,
+    SDL_WaitEvent,
+    SDL_CreateWindowAndRenderer,
+    SDL_DestroyWindow,
+    SDL_DestroyRenderer,
+    SDL_LoadBMP,
+    SDL_DestroySurface,
+    SDL_CreateTextureFromSurface,
+    SDL_DestroyTexture,
+    SDL_SetTextureScaleMode,
+    SDL_SetTextureColorMod,
+    SDL_SetRenderScale,
+    SDL_SetRenderDrawColor,
+    SDL_RenderClear,
+    SDL_RenderFillRect,
+    SDL_RenderRect,
+    SDL_RenderTexture,
+    SDL_RenderDebugText,
+    SDL_RenderPresent,
+    SDL_PushEvent,
+    SDL_RenderReadPixels,
+    SDL_SaveBMP,
+import checked:
+    Error,
+    WindowAndRenderer,
+    init,
+    createWindowAndRenderer,
+    getBasePath,
+    waitEvent,
+    pushEvent,
+    loadBMP,
+    saveBMP,
+    createTextureFromSurface,
+    setTextureScaleMode,
+    setTextureColorMod,
+    setRenderScale,
+    setRenderDrawColor,
+    renderClear,
+    renderFillRect,
+    renderRect,
+    renderTexture,
+    renderDebugText,
+    renderPresent,
+    renderReadPixels,
 
-import raw.SDL_Window as Window
-import raw.SDL_Renderer as Renderer
-import raw.SDL_Texture as Texture
-import raw.SDL_Surface as Surface
-import raw.SDL_Rect as Rect
-import raw.SDL_FRect as FRect
-import raw.SDL_Event as Event
-import raw.SDL_KeyboardEvent as KeyboardEvent
-import raw.SDL_INIT_VIDEO as InitVideo
-import raw.SDLK_A as KeyA
-import raw.SDLK_D as KeyD
-import raw.SDLK_W as KeyW
-import raw.SDLK_S as KeyS
-import raw.SDLK_RIGHTBRACKET as KeyRightBracket
-import raw.SDLK_BACKSLASH as KeyBackslash
-import raw.SDLK_RETURN as KeyReturn
-import raw.SDLK_ESCAPE as KeyEscape
-import raw.SDL_SCALEMODE_NEAREST as ScaleNearest
-import raw.SDL_Quit as quit
-import raw.SDL_DestroyWindow as destroyWindow
-import raw.SDL_DestroyRenderer as destroyRenderer
-import raw.SDL_DestroyTexture as destroyTexture
-import raw.SDL_DestroySurface as destroySurface
-import raw.SDL_getenv as getEnv
-import raw.SDL_ClearError as clearError
-import raw.SDL_GetError as lastError
-import raw.SDL_strlcpy as copyString
-import raw.SDL_utf8strlcpy as copyUtf8
-import events.EventQuit
-import events.EventKeyDown
-import events.WindowCloseRequested
-import events.WindowExposed
-import events.EventKeyUp
-import events.WindowFocusLost
-import raw.SDLK_TAB as KeyTab
-import raw.SDLK_R as KeyR
-import raw.SDL_PollEvent as pollEvent
-import raw.SDL_GetTicksNS as ticksNS
-import raw.SDL_DelayNS as delayNS
-import raw.SDL_rand_bits as randomBits
-import raw.SDL_Gamepad as Gamepad
-import raw.SDL_INIT_GAMEPAD as InitGamepad
-import raw.SDL_CloseGamepad as closeGamepad
-import raw.SDL_GetGamepadFromID as findOpenGamepad
-import raw.SDL_GetKeyboardState as keyboardState
-import raw.SDL_VirtualJoystickDesc as VirtualJoystickDesc
-import raw.SDL_JOYSTICK_TYPE_GAMEPAD as JoystickGamepad
-import raw.SDL_strlcat as appendString
-import raw.SDL_uitoa as uintToString
-import raw.SDL_CleanupPropertyCallback as CleanupProperty
-import checked.GamepadIds, checked.getGamepads, checked.freeGamepads
-import checked.openGamepad, checked.attachVirtualJoystick, checked.detachVirtualJoystick
-import checked.OutputSize, checked.renderOutputSize
-import checked.textureProperties, checked.setPointerPropertyWithCleanup
+import raw:
+    SDL_Window as Window,
+    SDL_Renderer as Renderer,
+    SDL_Texture as Texture,
+    SDL_Surface as Surface,
+    SDL_Rect as Rect,
+    SDL_FRect as FRect,
+    SDL_Event as Event,
+    SDL_KeyboardEvent as KeyboardEvent,
+    SDL_INIT_VIDEO as InitVideo,
+    SDLK_A as KeyA,
+    SDLK_D as KeyD,
+    SDLK_W as KeyW,
+    SDLK_S as KeyS,
+    SDLK_RIGHTBRACKET as KeyRightBracket,
+    SDLK_BACKSLASH as KeyBackslash,
+    SDLK_RETURN as KeyReturn,
+    SDLK_ESCAPE as KeyEscape,
+    SDL_SCALEMODE_NEAREST as ScaleNearest,
+    SDL_Quit as quit,
+    SDL_DestroyWindow as destroyWindow,
+    SDL_DestroyRenderer as destroyRenderer,
+    SDL_DestroyTexture as destroyTexture,
+    SDL_DestroySurface as destroySurface,
+    SDL_getenv as getEnv,
+    SDL_ClearError as clearError,
+    SDL_GetError as lastError,
+    SDL_strlcpy as copyString,
+    SDL_utf8strlcpy as copyUtf8,
+import events:
+    EventQuit,
+    EventKeyDown,
+    WindowCloseRequested,
+    WindowExposed,
+    EventKeyUp,
+    WindowFocusLost,
+import raw:
+    SDLK_TAB as KeyTab,
+    SDLK_R as KeyR,
+    SDL_PollEvent as pollEvent,
+    SDL_GetTicksNS as ticksNS,
+    SDL_DelayNS as delayNS,
+    SDL_rand_bits as randomBits,
+    SDL_Gamepad as Gamepad,
+    SDL_INIT_GAMEPAD as InitGamepad,
+    SDL_CloseGamepad as closeGamepad,
+    SDL_GetGamepadFromID as findOpenGamepad,
+    SDL_GetKeyboardState as keyboardState,
+    SDL_VirtualJoystickDesc as VirtualJoystickDesc,
+    SDL_JOYSTICK_TYPE_GAMEPAD as JoystickGamepad,
+    SDL_strlcat as appendString,
+    SDL_uitoa as uintToString,
+    SDL_CleanupPropertyCallback as CleanupProperty,
+import checked:
+    GamepadIds,
+    getGamepads,
+    freeGamepads,
+    openGamepad,
+    attachVirtualJoystick,
+    detachVirtualJoystick,
+    OutputSize,
+    renderOutputSize,
+    textureProperties,
+    setPointerPropertyWithCleanup,

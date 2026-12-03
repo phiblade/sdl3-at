@@ -14,7 +14,8 @@ ap add phiblade/sdl3-at
 This `src/main.at` propagates a video initialization failure with `?` and prints SDL’s diagnostic at the entry point.
 
 ```text
-import sdl3 as sdl, stdio
+import sdl3 as sdl
+import stdio
 
 function start() => Int:
     sdl.init(sdl.InitVideo)?

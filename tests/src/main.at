@@ -1,4 +1,7 @@
-import sdl, filter, string, stdio
+import sdl
+import filter
+import string
+import stdio
 
 function missing() => Bool:
     sdl.loadBMP("this-file-does-not-exist.bmp") ?:
