@@ -39,44 +39,44 @@ SDLK_RETURN: U32
 SDLK_ESCAPE: U32
 SDL_SCALEMODE_NEAREST: CInt
 
-function SDL_Init(flags: U32) => Bool
-function SDL_Quit() => Void
-function SDL_ClearError() => Bool
-function SDL_GetError() => CChar@
-function SDL_getenv(name: CChar@) => CChar@
-function SDL_GetBasePath() => CChar@
-function SDL_strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
-function SDL_utf8strlcpy(dst: ~CChar@, src: CChar@, size: CSize) => CSize
-function SDL_PollEvent(event: ~SDL_Event@) => Bool
-function SDL_GetTicksNS() => U64
-function SDL_DelayNS(ns: U64) => Void
-function SDL_WaitEvent(event: ~SDL_Event@) => Bool
-function SDL_CreateWindowAndRenderer(title: CChar@, width: CInt, height: CInt, flags: U64, window: ~SDL_Window~@@, renderer: ~SDL_Renderer~@@) => Bool
-function SDL_DestroyWindow(window: ~SDL_Window@) => Void
-function SDL_DestroyRenderer(renderer: ~SDL_Renderer@) => Void
-function SDL_LoadBMP(path: CChar@) => ~SDL_Surface@
-function SDL_DestroySurface(surface: ~SDL_Surface@) => Void
-function SDL_CreateTextureFromSurface(renderer: ~SDL_Renderer@, surface: ~SDL_Surface@) => ~SDL_Texture@
-function SDL_DestroyTexture(texture: ~SDL_Texture@) => Void
-function SDL_SetTextureScaleMode(texture: ~SDL_Texture@, mode: CInt) => Bool
-function SDL_SetTextureColorMod(texture: ~SDL_Texture@, r: U8, g: U8, b: U8) => Bool
-function SDL_SetRenderScale(renderer: ~SDL_Renderer@, x: CFloat, y: CFloat) => Bool
-function SDL_SetRenderDrawColor(renderer: ~SDL_Renderer@, r: U8, g: U8, b: U8, a: U8) => Bool
-function SDL_RenderClear(renderer: ~SDL_Renderer@) => Bool
-function SDL_RenderFillRect(renderer: ~SDL_Renderer@, rect: SDL_FRect@) => Bool
-function SDL_RenderRect(renderer: ~SDL_Renderer@, rect: SDL_FRect@) => Bool
-function SDL_RenderTexture(renderer: ~SDL_Renderer@, texture: ~SDL_Texture@, src: SDL_FRect@, dst: SDL_FRect@) => Bool
-function SDL_RenderDebugText(renderer: ~SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@) => Bool
-function SDL_RenderPresent(renderer: ~SDL_Renderer@) => Bool
+SDL_Init := (flags: U32): Bool
+SDL_Quit := (): Void
+SDL_ClearError := (): Bool
+SDL_GetError := (): CChar@
+SDL_getenv := (name: CChar@): CChar@
+SDL_GetBasePath := (): CChar@
+SDL_strlcpy := (dst: ~CChar@, src: CChar@, size: CSize): CSize
+SDL_utf8strlcpy := (dst: ~CChar@, src: CChar@, size: CSize): CSize
+SDL_PollEvent := (event: ~SDL_Event@): Bool
+SDL_GetTicksNS := (): U64
+SDL_DelayNS := (ns: U64): Void
+SDL_WaitEvent := (event: ~SDL_Event@): Bool
+SDL_CreateWindowAndRenderer := (title: CChar@, width: CInt, height: CInt, flags: U64, window: ~SDL_Window~@@, renderer: ~SDL_Renderer~@@): Bool
+SDL_DestroyWindow := (window: ~SDL_Window@): Void
+SDL_DestroyRenderer := (renderer: ~SDL_Renderer@): Void
+SDL_LoadBMP := (path: CChar@): ~SDL_Surface@
+SDL_DestroySurface := (surface: ~SDL_Surface@): Void
+SDL_CreateTextureFromSurface := (renderer: ~SDL_Renderer@, surface: ~SDL_Surface@): ~SDL_Texture@
+SDL_DestroyTexture := (texture: ~SDL_Texture@): Void
+SDL_SetTextureScaleMode := (texture: ~SDL_Texture@, mode: CInt): Bool
+SDL_SetTextureColorMod := (texture: ~SDL_Texture@, r: U8, g: U8, b: U8): Bool
+SDL_SetRenderScale := (renderer: ~SDL_Renderer@, x: CFloat, y: CFloat): Bool
+SDL_SetRenderDrawColor := (renderer: ~SDL_Renderer@, r: U8, g: U8, b: U8, a: U8): Bool
+SDL_RenderClear := (renderer: ~SDL_Renderer@): Bool
+SDL_RenderFillRect := (renderer: ~SDL_Renderer@, rect: SDL_FRect@): Bool
+SDL_RenderRect := (renderer: ~SDL_Renderer@, rect: SDL_FRect@): Bool
+SDL_RenderTexture := (renderer: ~SDL_Renderer@, texture: ~SDL_Texture@, src: SDL_FRect@, dst: SDL_FRect@): Bool
+SDL_RenderDebugText := (renderer: ~SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@): Bool
+SDL_RenderPresent := (renderer: ~SDL_Renderer@): Bool
 
-function SDL_PushEvent(event: ~SDL_Event@) => Bool
-function SDL_RenderReadPixels(renderer: ~SDL_Renderer@, rect: SDL_Rect@) => ~SDL_Surface@
-function SDL_SaveBMP(surface: ~SDL_Surface@, path: CChar@) => Bool
+SDL_PushEvent := (event: ~SDL_Event@): Bool
+SDL_RenderReadPixels := (renderer: ~SDL_Renderer@, rect: SDL_Rect@): ~SDL_Surface@
+SDL_SaveBMP := (surface: ~SDL_Surface@, path: CChar@): Bool
 
-function SDL_rand_bits() => U32
+SDL_rand_bits := (): U32
 
 type SDL_Gamepad
-type SDL_CleanupPropertyCallback = (~Void@, ~Void@) => Void
+type SDL_CleanupPropertyCallback = (~Void@, ~Void@): Void
 type SDL_VirtualJoystickDesc:
     version: U32
     type: U16
@@ -85,19 +85,19 @@ type SDL_VirtualJoystickDesc:
 
 SDL_INIT_GAMEPAD: U32
 SDL_JOYSTICK_TYPE_GAMEPAD: CInt
-function SDL_GetGamepads(count: ~CInt@) => ~U32@
-function SDL_OpenGamepad(id: U32) => ~SDL_Gamepad@
-function SDL_CloseGamepad(gamepad: ~SDL_Gamepad@) => Void
-function SDL_GetGamepadFromID(id: U32) => ~SDL_Gamepad@
-function SDL_AttachVirtualJoystick(desc: SDL_VirtualJoystickDesc@) => U32
-function SDL_DetachVirtualJoystick(id: U32) => Bool
-function SDL_GetKeyboardState(count: ~CInt@) => Bool@
-function SDL_GetRenderOutputSize(r: ~SDL_Renderer@, w: ~CInt@, h: ~CInt@) => Bool
-function SDL_GetTextureProperties(texture: ~SDL_Texture@) => U32
-function SDL_SetPointerPropertyWithCleanup(
+SDL_GetGamepads := (count: ~CInt@): ~U32@
+SDL_OpenGamepad := (id: U32): ~SDL_Gamepad@
+SDL_CloseGamepad := (gamepad: ~SDL_Gamepad@): Void
+SDL_GetGamepadFromID := (id: U32): ~SDL_Gamepad@
+SDL_AttachVirtualJoystick := (desc: SDL_VirtualJoystickDesc@): U32
+SDL_DetachVirtualJoystick := (id: U32): Bool
+SDL_GetKeyboardState := (count: ~CInt@): Bool@
+SDL_GetRenderOutputSize := (r: ~SDL_Renderer@, w: ~CInt@, h: ~CInt@): Bool
+SDL_GetTextureProperties := (texture: ~SDL_Texture@): U32
+SDL_SetPointerPropertyWithCleanup := (
     properties: U32, name: CChar@, value: ~Void@,
     cleanup: SDL_CleanupPropertyCallback, userdata: ~Void@
-) => Bool
-function SDL_uitoa(n: CUInt, buffer: ~CChar@, radix: CInt) => ~CChar@
-function SDL_strlcat(dst: ~CChar@, src: CChar@, maxlen: CSize) => CSize
-function SDL_free(p: ~Void@) => Void
+): Bool
+SDL_uitoa := (n: CUInt, buffer: ~CChar@, radix: CInt): ~CChar@
+SDL_strlcat := (dst: ~CChar@, src: CChar@, maxlen: CSize): CSize
+SDL_free := (p: ~Void@): Void
