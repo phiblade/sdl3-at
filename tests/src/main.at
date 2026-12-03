@@ -23,7 +23,10 @@ exercise := (): Int =>
             string.strcmp(e.operation, "SDL_OpenGamepad") == 0
     badSize := sdl.renderOutputSize(0) ?:
         sdl.Error: sdl.OutputSize{-1, -1}
-    unless preserved and rejectedPad and badSize.width == -1: 1
+    badRotation := sdl.renderTextureRotated(0, 0, 0, 0, 90, 0, sdl.FlipHorizontal) ?:
+        sdl.Error: (e: sdl.Error) =>
+            string.strcmp(e.operation, "SDL_RenderTextureRotated") == 0
+    unless preserved and rejectedPad and badSize.width == -1 and badRotation: 1
     else:
         # A missing environment variable is ordinary absence. Successful calls may leave a stale error.
         sdl.renderClear(0) ?: sdl.Error: false
