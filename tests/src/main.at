@@ -3,19 +3,19 @@ import filter
 import string
 import stdio
 
-function missing() => Bool:
+missing := (): Bool =>
     sdl.loadBMP("this-file-does-not-exist.bmp") ?:
         *: sdl.clearError()
     false
 
-function reject(data: ~Void@, event: ~sdl.Event@) => Bool: false
-function accept(data: ~Void@, event: ~sdl.Event@) => Bool: true
+reject := (data: ~Void@, event: ~sdl.Event@): Bool => false
+accept := (data: ~Void@, event: ~sdl.Event@): Bool => true
 
-function invalidGamepad() => Bool:
+invalidGamepad := (): Bool =>
     sdl.openGamepad(0)?
     false
 
-function exercise() => Int:
+exercise := (): Int =>
     preserved := missing() ?:
         sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_LoadBMP") == 0 and e.message[0] != 0 and sdl.lastError()[0] == 0
     rejectedPad := invalidGamepad() ?:
@@ -35,12 +35,12 @@ function exercise() => Int:
         accepted := sdl.pushEvent(&filteredEvent)?
         0 if base != 0 and not filtered and accepted and sdl.getEnv("SDL3_AT_UNSET_TEST_VARIABLE") == 0 else 1
 
-function fillQueue() => Bool:
+fillQueue := (): Bool =>
     event: ~sdl.Event := {type = sdl.EventQuit}
     for _ from 0 to 65536: sdl.pushEvent(&event)?
     false
 
-function run() => Int:
+run := (): Int =>
     sdl.init(filter.SDL_INIT_EVENTS)?
     status := exercise()?
     rejected := fillQueue() ?:

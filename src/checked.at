@@ -1,40 +1,40 @@
 import raw
 
-structure Error:
+struct Error:
     operation: CChar@
     message: ~CChar[256]
 
-function snapshot(operation: CChar@, message: CChar@) => Error:
+snapshot := (operation: CChar@, message: CChar@): Error =>
     error: ~Error := {operation = operation}
     raw.SDL_utf8strlcpy(error.message, message, CSize(sizeof(error.message)))
     error
 
-function check(ok: Bool, operation: CChar@) => Bool:
+check := (ok: Bool, operation: CChar@): Bool =>
     unless ok: throw snapshot(operation, raw.SDL_GetError())
     true
 
-function init(flags: U32) => Bool:
+init := (flags: U32): Bool =>
     check(raw.SDL_Init(flags), "SDL_Init")?
 
-structure WindowAndRenderer:
+struct WindowAndRenderer:
     window: ~raw.SDL_Window@
     renderer: ~raw.SDL_Renderer@
 
-function createWindowAndRenderer(title: CChar@, width: CInt, height: CInt, flags: U64) => WindowAndRenderer:
+createWindowAndRenderer := (title: CChar@, width: CInt, height: CInt, flags: U64): WindowAndRenderer =>
     window: ~raw.SDL_Window~@ := 0
     renderer: ~raw.SDL_Renderer~@ := 0
     check(raw.SDL_CreateWindowAndRenderer(title, width, height, flags, &window, &renderer), "SDL_CreateWindowAndRenderer")?
     {window, renderer}
 
-function getBasePath() => CChar@:
+getBasePath := (): CChar@ =>
     path := raw.SDL_GetBasePath()
     check(path != 0, "SDL_GetBasePath")?
     path
 
-function waitEvent(event: ~raw.SDL_Event@) => Bool:
+waitEvent := (event: ~raw.SDL_Event@): Bool =>
     check(raw.SDL_WaitEvent(event), "SDL_WaitEvent")?
 
-function pushEvent(event: ~raw.SDL_Event@) => Bool:
+pushEvent := (event: ~raw.SDL_Event@): Bool =>
     # A filtered event also returns false, with an empty diagnostic.
     raw.SDL_ClearError()
     queued := raw.SDL_PushEvent(event)
@@ -43,101 +43,101 @@ function pushEvent(event: ~raw.SDL_Event@) => Bool:
         if message[0] != 0: throw snapshot("SDL_PushEvent", message)
     queued
 
-function loadBMP(path: CChar@) => ~raw.SDL_Surface@:
+loadBMP := (path: CChar@): ~raw.SDL_Surface@ =>
     surface := raw.SDL_LoadBMP(path)
     check(surface != 0, "SDL_LoadBMP")?
     surface
 
-function saveBMP(surface: ~raw.SDL_Surface@, path: CChar@) => Bool:
+saveBMP := (surface: ~raw.SDL_Surface@, path: CChar@): Bool =>
     check(raw.SDL_SaveBMP(surface, path), "SDL_SaveBMP")?
 
-function createTextureFromSurface(renderer: ~raw.SDL_Renderer@, surface: ~raw.SDL_Surface@) => ~raw.SDL_Texture@:
+createTextureFromSurface := (renderer: ~raw.SDL_Renderer@, surface: ~raw.SDL_Surface@): ~raw.SDL_Texture@ =>
     texture := raw.SDL_CreateTextureFromSurface(renderer, surface)
     check(texture != 0, "SDL_CreateTextureFromSurface")?
     texture
 
-function setTextureScaleMode(texture: ~raw.SDL_Texture@, mode: CInt) => Bool:
+setTextureScaleMode := (texture: ~raw.SDL_Texture@, mode: CInt): Bool =>
     check(raw.SDL_SetTextureScaleMode(texture, mode), "SDL_SetTextureScaleMode")?
 
-function setTextureColorMod(texture: ~raw.SDL_Texture@, r: U8, g: U8, b: U8) => Bool:
+setTextureColorMod := (texture: ~raw.SDL_Texture@, r: U8, g: U8, b: U8): Bool =>
     check(raw.SDL_SetTextureColorMod(texture, r, g, b), "SDL_SetTextureColorMod")?
 
-function setRenderScale(renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat) => Bool:
+setRenderScale := (renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat): Bool =>
     check(raw.SDL_SetRenderScale(renderer, x, y), "SDL_SetRenderScale")?
 
-function setRenderDrawColor(renderer: ~raw.SDL_Renderer@, r: U8, g: U8, b: U8, a: U8) => Bool:
+setRenderDrawColor := (renderer: ~raw.SDL_Renderer@, r: U8, g: U8, b: U8, a: U8): Bool =>
     check(raw.SDL_SetRenderDrawColor(renderer, r, g, b, a), "SDL_SetRenderDrawColor")?
 
-function renderClear(renderer: ~raw.SDL_Renderer@) => Bool:
+renderClear := (renderer: ~raw.SDL_Renderer@): Bool =>
     check(raw.SDL_RenderClear(renderer), "SDL_RenderClear")?
 
-function renderFillRect(renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@) => Bool:
+renderFillRect := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@): Bool =>
     check(raw.SDL_RenderFillRect(renderer, rect), "SDL_RenderFillRect")?
 
-function renderRect(renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@) => Bool:
+renderRect := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@): Bool =>
     check(raw.SDL_RenderRect(renderer, rect), "SDL_RenderRect")?
 
-function renderTexture(renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@, dst: raw.SDL_FRect@) => Bool:
+renderTexture := (renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@, dst: raw.SDL_FRect@): Bool =>
     check(raw.SDL_RenderTexture(renderer, texture, src, dst), "SDL_RenderTexture")?
 
-function renderDebugText(renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@) => Bool:
+renderDebugText := (renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@): Bool =>
     check(raw.SDL_RenderDebugText(renderer, x, y, label), "SDL_RenderDebugText")?
 
-function renderPresent(renderer: ~raw.SDL_Renderer@) => Bool:
+renderPresent := (renderer: ~raw.SDL_Renderer@): Bool =>
     check(raw.SDL_RenderPresent(renderer), "SDL_RenderPresent")?
 
-function renderReadPixels(renderer: ~raw.SDL_Renderer@, rect: raw.SDL_Rect@) => ~raw.SDL_Surface@:
+renderReadPixels := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_Rect@): ~raw.SDL_Surface@ =>
     surface := raw.SDL_RenderReadPixels(renderer, rect)
     check(surface != 0, "SDL_RenderReadPixels")?
     surface
 
-structure GamepadIds:
+struct GamepadIds:
     ids: ~U32@
     count: CInt
 
 # SDL owns the allocator. Release a successful enumeration with freeGamepads.
-function getGamepads() => GamepadIds:
+getGamepads := (): GamepadIds =>
     count: ~CInt := 0
     ids := raw.SDL_GetGamepads(&count)
     check(ids != 0, "SDL_GetGamepads")?
     {ids, count}
 
-function freeGamepads(pads: GamepadIds) => Void:
+freeGamepads := (pads: GamepadIds): Void =>
     raw.SDL_free(pads.ids)
 
-function openGamepad(id: U32) => ~raw.SDL_Gamepad@:
+openGamepad := (id: U32): ~raw.SDL_Gamepad@ =>
     pad := raw.SDL_OpenGamepad(id)
     check(pad != 0, "SDL_OpenGamepad")?
     pad
 
-function attachVirtualJoystick(desc: raw.SDL_VirtualJoystickDesc@) => U32:
+attachVirtualJoystick := (desc: raw.SDL_VirtualJoystickDesc@): U32 =>
     id := raw.SDL_AttachVirtualJoystick(desc)
     check(id != 0, "SDL_AttachVirtualJoystick")?
     id
 
-function detachVirtualJoystick(id: U32) => Bool:
+detachVirtualJoystick := (id: U32): Bool =>
     check(raw.SDL_DetachVirtualJoystick(id), "SDL_DetachVirtualJoystick")?
 
-structure OutputSize:
+struct OutputSize:
     width: CInt
     height: CInt
 
-function renderOutputSize(renderer: ~raw.SDL_Renderer@) => OutputSize:
+renderOutputSize := (renderer: ~raw.SDL_Renderer@): OutputSize =>
     width: ~CInt := 0
     height: ~CInt := 0
     check(raw.SDL_GetRenderOutputSize(renderer, &width, &height),
           "SDL_GetRenderOutputSize")?
     {width, height}
 
-function textureProperties(texture: ~raw.SDL_Texture@) => U32:
+textureProperties := (texture: ~raw.SDL_Texture@): U32 =>
     props := raw.SDL_GetTextureProperties(texture)
     check(props != 0, "SDL_GetTextureProperties")?
     props
 
-function setPointerPropertyWithCleanup(
+setPointerPropertyWithCleanup := (
     properties: U32, name: CChar@, value: ~Void@,
     cleanup: raw.SDL_CleanupPropertyCallback, userdata: ~Void@
-) => Bool:
+): Bool =>
     check(raw.SDL_SetPointerPropertyWithCleanup(properties, name, value,
                                                 cleanup, userdata),
           "SDL_SetPointerPropertyWithCleanup")?

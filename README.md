@@ -4,6 +4,8 @@ At bindings for the SDL3 calls used by Warlock’s spell HUD. Window setup, even
 
 ## Use it
 
+Use At revision `d517191` or later for the unified function and callback declarations. [At compiler revision](https://github.com/phiblade/at/commit/d517191ae445bf4ded74eaff064f6b5e50d48d7a)
+
 Install the native SDL 3.2 or later development library and pkg-config. On macOS, `brew install sdl3 pkg-config` supplies both. From your At project, check that the SDK is visible and add the binding.
 
 ```sh
@@ -17,7 +19,7 @@ This `src/main.at` propagates a video initialization failure with `?` and prints
 import sdl3 as sdl
 import stdio
 
-function start() => Int:
+start := (): Int =>
     sdl.init(sdl.InitVideo)?
     sdl.quit()
     0
