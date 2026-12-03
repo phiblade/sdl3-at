@@ -80,6 +80,14 @@ renderRect := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@): Bool =>
 renderTexture := (renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@, dst: raw.SDL_FRect@): Bool =>
     check(raw.SDL_RenderTexture(renderer, texture, src, dst), "SDL_RenderTexture")?
 
+renderTextureRotated := (
+    renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@,
+    dst: raw.SDL_FRect@, angle: CDouble, center: raw.SDL_FPoint@, flip: CInt
+): Bool =>
+    check(raw.SDL_RenderTextureRotated(renderer, texture, src, dst, angle,
+                                       center, raw.SDL_FlipMode(flip)),
+          "SDL_RenderTextureRotated")?
+
 renderDebugText := (renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@): Bool =>
     check(raw.SDL_RenderDebugText(renderer, x, y, label), "SDL_RenderDebugText")?
 

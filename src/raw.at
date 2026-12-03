@@ -4,7 +4,12 @@ type SDL_Window
 type SDL_Renderer
 type SDL_Texture
 type SDL_Surface
+type SDL_FlipMode = CUInt
 type SDL_Rect
+
+type SDL_FPoint:
+    x: CFloat
+    y: CFloat
 
 type SDL_FRect:
     x: CFloat
@@ -38,6 +43,9 @@ SDLK_BACKSLASH: U32
 SDLK_RETURN: U32
 SDLK_ESCAPE: U32
 SDL_SCALEMODE_NEAREST: CInt
+SDL_FLIP_NONE: CInt
+SDL_FLIP_HORIZONTAL: CInt
+SDL_FLIP_VERTICAL: CInt
 
 SDL_Init := (flags: U32): Bool
 SDL_Quit := (): Void
@@ -66,6 +74,10 @@ SDL_RenderClear := (renderer: ~SDL_Renderer@): Bool
 SDL_RenderFillRect := (renderer: ~SDL_Renderer@, rect: SDL_FRect@): Bool
 SDL_RenderRect := (renderer: ~SDL_Renderer@, rect: SDL_FRect@): Bool
 SDL_RenderTexture := (renderer: ~SDL_Renderer@, texture: ~SDL_Texture@, src: SDL_FRect@, dst: SDL_FRect@): Bool
+SDL_RenderTextureRotated := (
+    renderer: ~SDL_Renderer@, texture: ~SDL_Texture@, src: SDL_FRect@,
+    dst: SDL_FRect@, angle: CDouble, center: SDL_FPoint@, flip: SDL_FlipMode
+): Bool
 SDL_RenderDebugText := (renderer: ~SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@): Bool
 SDL_RenderPresent := (renderer: ~SDL_Renderer@): Bool
 
