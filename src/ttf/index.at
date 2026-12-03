@@ -1,2 +1,1 @@
-import native.TTF_Text as Text
-import native.TTF_DestroyText as destroyText
+import native: TTF_Text as Text, TTF_DestroyText as destroyText
