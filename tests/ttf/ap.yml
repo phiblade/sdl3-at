@@ -1,0 +1,4 @@
+name: text-rendering
+dependencies:
+  sdl: {path: ../..}
+pkg-config: [sdl3-ttf]

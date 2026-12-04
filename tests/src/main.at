@@ -1,5 +1,4 @@
 import sdl
-import filter
 import string
 import stdio
 
@@ -32,9 +31,9 @@ exercise := (): Int =>
         sdl.renderClear(0) ?: sdl.Error: false
         base := sdl.getBasePath()?
         filteredEvent: ~sdl.Event := {type = sdl.EventQuit}
-        filter.SDL_SetEventFilter(reject, 0)
+        sdl.setEventFilter(reject, 0)
         filtered := sdl.pushEvent(&filteredEvent)?
-        filter.SDL_SetEventFilter(accept, 0)
+        sdl.setEventFilter(accept, 0)
         accepted := sdl.pushEvent(&filteredEvent)?
         0 if base != 0 and not filtered and accepted and sdl.getEnv("SDL3_AT_UNSET_TEST_VARIABLE") == 0 else 1
 
@@ -43,13 +42,35 @@ fillQueue := (): Bool =>
     for _ from 0 to 65536: sdl.pushEvent(&event)?
     false
 
-run := (): Int =>
-    sdl.init(filter.SDL_INIT_EVENTS)?
+sample := (pad: ~sdl.Gamepad@) =>
+    joystick := sdl.gamepadJoystick(pad)?
+    sdl.setVirtualAxis(joystick, sdl.PadLeftX, 1234)?
+    sdl.setVirtualButton(joystick, sdl.PadSouth, true)?
+    sdl.updateGamepads()
+    sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadButton(pad, sdl.PadSouth)
+
+openPad := (id: U32) =>
+    pad := sdl.openGamepad(id)?
+    sample(pad) ?: *: sdl.closeGamepad(pad)
+
+virtualPad := () =>
+    device: sdl.VirtualJoystickDesc := {
+        version = U32(sizeof(sdl.VirtualJoystickDesc)),
+        type = U16(sdl.JoystickGamepad), naxes = 6, nbuttons = 15
+    }
+    id := sdl.attachVirtualJoystick(&device)?
+    openPad(id) ?: *: sdl.detachVirtualJoystick(id)?
+
+checkEventsAndPad := (): Int =>
     status := exercise()?
+    pad := virtualPad()?
     rejected := fillQueue() ?:
         sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_PushEvent") == 0 and e.message[0] != 0
-        *: sdl.quit()
-    status if rejected else 1
+    status if rejected and pad else 1
+
+run := (): Int =>
+    sdl.init(sdl.InitEvents | sdl.InitGamepad)?
+    checkEventsAndPad() ?: *: sdl.quit()
 
 run() ?:
     sdl.Error: (e: sdl.Error) =>

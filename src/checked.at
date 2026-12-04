@@ -1,4 +1,4 @@
-import raw
+import sdl.raw
 
 struct Error:
     operation: CChar@
@@ -47,6 +47,14 @@ loadBMP := (path: CChar@): ~raw.SDL_Surface@ =>
     surface := raw.SDL_LoadBMP(path)
     check(surface != 0, "SDL_LoadBMP")?
     surface
+
+# The returned texture belongs to the caller. The temporary surface stays here.
+loadTextureBMP := (renderer: ~raw.SDL_Renderer@, path: CChar@) =>
+    surface := loadBMP(path)?
+    createTextureFromSurface(renderer, surface) ?: *: raw.SDL_DestroySurface(surface)
+
+drawColor := (renderer: ~raw.SDL_Renderer@, color: raw.SDL_Color): Void =>
+    setRenderDrawColor(renderer, color.r, color.g, color.b, color.a)?
 
 saveBMP := (surface: ~raw.SDL_Surface@, path: CChar@): Bool =>
     check(raw.SDL_SaveBMP(surface, path), "SDL_SaveBMP")?
@@ -149,3 +157,16 @@ setPointerPropertyWithCleanup := (
     check(raw.SDL_SetPointerPropertyWithCleanup(properties, name, value,
                                                 cleanup, userdata),
           "SDL_SetPointerPropertyWithCleanup")?
+
+gamepadJoystick := (pad: ~raw.SDL_Gamepad@) =>
+    joystick := raw.SDL_GetGamepadJoystick(pad)
+    check(joystick != 0, "SDL_GetGamepadJoystick")?
+    joystick
+
+setVirtualAxis := (joystick: ~raw.SDL_Joystick@, axis: Int, value: I16): Void =>
+    check(raw.SDL_SetJoystickVirtualAxis(joystick, axis, value),
+          "SDL_SetJoystickVirtualAxis")?
+
+setVirtualButton := (joystick: ~raw.SDL_Joystick@, button: Int, down: Bool): Void =>
+    check(raw.SDL_SetJoystickVirtualButton(joystick, button, down),
+          "SDL_SetJoystickVirtualButton")?

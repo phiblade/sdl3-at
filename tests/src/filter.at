@@ -1,6 +1,0 @@
-header "SDL3/SDL.h"
-import sdl
-
-SDL_INIT_EVENTS: U32
-type Filter = (~Void@, ~sdl.Event@): Bool
-SDL_SetEventFilter := (filter: Filter, data: ~Void@): Void

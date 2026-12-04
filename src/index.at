@@ -1,5 +1,5 @@
-import raw
-import raw:
+import sdl.raw
+import sdl.raw:
     SDL_Window,
     SDL_Renderer,
     SDL_Texture,
@@ -44,7 +44,7 @@ import raw:
     SDL_PushEvent,
     SDL_RenderReadPixels,
     SDL_SaveBMP,
-import checked:
+import sdl.checked:
     Error,
     WindowAndRenderer,
     init,
@@ -53,6 +53,8 @@ import checked:
     waitEvent,
     pushEvent,
     loadBMP,
+    loadTextureBMP,
+    drawColor,
     saveBMP,
     createTextureFromSurface,
     setTextureScaleMode,
@@ -68,12 +70,13 @@ import checked:
     renderPresent,
     renderReadPixels,
 
-import raw:
+import sdl.raw:
     SDL_Window as Window,
     SDL_Renderer as Renderer,
     SDL_Texture as Texture,
     SDL_Surface as Surface,
     SDL_Rect as Rect,
+    SDL_Color as Color,
     SDL_FRect as FRect,
     SDL_FPoint as FPoint,
     SDL_FlipMode as FlipMode,
@@ -102,7 +105,7 @@ import raw:
     SDL_GetError as lastError,
     SDL_strlcpy as copyString,
     SDL_utf8strlcpy as copyUtf8,
-import events:
+import sdl.events:
     EventQuit,
     EventKeyDown,
     WindowCloseRequested,
@@ -112,7 +115,7 @@ import events:
     GamepadAdded,
     GamepadRemoved,
     WindowFocusGained,
-import raw:
+import sdl.raw:
     SDLK_TAB as KeyTab,
     SDLK_R as KeyR,
     SDL_PollEvent as pollEvent,
@@ -155,7 +158,7 @@ import raw:
     SDL_strlcat as appendString,
     SDL_uitoa as uintToString,
     SDL_CleanupPropertyCallback as CleanupProperty,
-import checked:
+import sdl.checked:
     GamepadIds,
     getGamepads,
     freeGamepads,
@@ -166,3 +169,11 @@ import checked:
     renderOutputSize,
     textureProperties,
     setPointerPropertyWithCleanup,
+    gamepadJoystick,
+    setVirtualAxis,
+    setVirtualButton,
+import sdl.raw:
+    SDL_Joystick as Joystick,
+    SDL_INIT_EVENTS as InitEvents,
+    SDL_EventFilter as EventFilter,
+    SDL_SetEventFilter as setEventFilter,

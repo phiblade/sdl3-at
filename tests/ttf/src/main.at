@@ -1,0 +1,69 @@
+import sdl
+import sdl.ttf
+import string
+import stdio
+
+bmpRoundTrip := (renderer: ~sdl.Renderer@) =>
+    path := sdl.getEnv("SDL3_AT_TEST_BMP")
+    unless path:
+        return false
+    surface := sdl.renderReadPixels(renderer, 0)?
+    sdl.saveBMP(surface, path) ?: *: sdl.destroySurface(surface)
+    texture := sdl.loadTextureBMP(renderer, path)?
+    sdl.renderTexture(renderer, texture, 0, 0) ?: *: sdl.destroyTexture(texture)
+
+textRoundTrip := (renderer: ~sdl.Renderer@, text: ~ttf.Text@) =>
+    first := ttf.textSize(text)?
+    ttf.setText(text, "Warlock")?
+    second := ttf.textSize(text)?
+    sdl.drawColor(renderer, {r = 10, g = 20, b = 30, a = 255})?
+    sdl.renderClear(renderer)?
+    ttf.drawText(text, 2, 4)?
+    copied := bmpRoundTrip(renderer)?
+    sdl.renderPresent(renderer)?
+    copied and first.width > 0 and second.width > first.width and second.height > 0
+
+withEngine := (renderer: ~sdl.Renderer@, font: ~ttf.Font@,
+               engine: ~ttf.TextEngine@) =>
+    text := ttf.createText(engine, font, "W")?
+    textRoundTrip(renderer, text) ?: *: ttf.destroyText(text)
+
+withFont := (renderer: ~sdl.Renderer@, font: ~ttf.Font@) =>
+    engine := ttf.createRendererTextEngine(renderer)?
+    withEngine(renderer, font, engine) ?: *: ttf.destroyRendererTextEngine(engine)
+
+missing := () =>
+    font := ttf.openFont("sdl3-at-missing-font.ttf", 12)?
+    ttf.closeFont(font)
+    false
+
+exercise := (renderer: ~sdl.Renderer@) =>
+    expected := missing() ?:
+        sdl.Error: (e: sdl.Error) =>
+            string.strcmp(e.operation, "TTF_OpenFont") == 0 and e.message[0] != 0
+    path := sdl.getEnv("SDL3_AT_TEST_FONT")
+    unless expected and path:
+        return false
+    font := ttf.openFont(path, 16)?
+    withFont(renderer, font) ?: *: ttf.closeFont(font)
+
+withWindow := () =>
+    app := sdl.createWindowAndRenderer("text", 128, 64, 0)?
+    exercise(app.renderer) ?: *:
+        sdl.destroyRenderer(app.renderer)
+        sdl.destroyWindow(app.window)
+
+withTTF := () =>
+    ttf.init()?
+    withWindow() ?: *: ttf.quit()
+
+run := () =>
+    sdl.init(sdl.InitVideo)?
+    withTTF() ?: *: sdl.quit()
+
+status := run() ?:
+    sdl.Error: (e: sdl.Error) =>
+        stdio.fputs(e.operation, stdio.stderr)
+        stdio.fputs(e.message, stdio.stderr)
+        false
+0 if status else 1
