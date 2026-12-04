@@ -42,18 +42,18 @@ fillQueue := (): Bool =>
     for _ from 0 to 65536: sdl.pushEvent(&event)?
     false
 
-sample := (pad: ~sdl.Gamepad@) =>
+sample := (pad: ~sdl.Gamepad@): Bool =>
     joystick := sdl.gamepadJoystick(pad)?
     sdl.setVirtualAxis(joystick, sdl.PadLeftX, 1234)?
     sdl.setVirtualButton(joystick, sdl.PadSouth, true)?
     sdl.updateGamepads()
     sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadButton(pad, sdl.PadSouth)
 
-openPad := (id: U32) =>
+openPad := (id: U32): Bool =>
     pad := sdl.openGamepad(id)?
     sample(pad) ?: *: sdl.closeGamepad(pad)
 
-virtualPad := () =>
+virtualPad := (): Bool =>
     device: sdl.VirtualJoystickDesc := {
         version = U32(sizeof(sdl.VirtualJoystickDesc)),
         type = U16(sdl.JoystickGamepad), naxes = 6, nbuttons = 15
@@ -73,7 +73,7 @@ run := (): Int =>
     checkEventsAndPad() ?: *: sdl.quit()
 
 run() ?:
-    sdl.Error: (e: sdl.Error) =>
+    sdl.Error: (e: sdl.Error): Int =>
         stdio.fputs(e.operation, stdio.stderr)
         stdio.fputs(e.message, stdio.stderr)
         1

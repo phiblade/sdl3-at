@@ -49,7 +49,7 @@ loadBMP := (path: CChar@): ~raw.SDL_Surface@ =>
     surface
 
 # The returned texture belongs to the caller. The temporary surface stays here.
-loadTextureBMP := (renderer: ~raw.SDL_Renderer@, path: CChar@) =>
+loadTextureBMP := (renderer: ~raw.SDL_Renderer@, path: CChar@): ~raw.SDL_Texture@ =>
     surface := loadBMP(path)?
     createTextureFromSurface(renderer, surface) ?: *: raw.SDL_DestroySurface(surface)
 
@@ -158,7 +158,7 @@ setPointerPropertyWithCleanup := (
                                                 cleanup, userdata),
           "SDL_SetPointerPropertyWithCleanup")?
 
-gamepadJoystick := (pad: ~raw.SDL_Gamepad@) =>
+gamepadJoystick := (pad: ~raw.SDL_Gamepad@): ~raw.SDL_Joystick@ =>
     joystick := raw.SDL_GetGamepadJoystick(pad)
     check(joystick != 0, "SDL_GetGamepadJoystick")?
     joystick

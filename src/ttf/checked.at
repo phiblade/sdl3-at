@@ -6,17 +6,17 @@ import sdl.checked: check, OutputSize
 init := (): Void =>
     check(native.TTF_Init(), "TTF_Init")?
 
-openFont := (file: CChar@, points: Float) =>
+openFont := (file: CChar@, points: Float): ~Font@ =>
     font := native.TTF_OpenFont(file, points)
     check(font != 0, "TTF_OpenFont")?
     font
 
-createRendererTextEngine := (renderer: ~raw.SDL_Renderer@) =>
+createRendererTextEngine := (renderer: ~raw.SDL_Renderer@): ~TextEngine@ =>
     engine := native.TTF_CreateRendererTextEngine(renderer)
     check(engine != 0, "TTF_CreateRendererTextEngine")?
     engine
 
-createText := (engine: ~TextEngine@, font: ~Font@, text: CChar@) =>
+createText := (engine: ~TextEngine@, font: ~Font@, text: CChar@): ~Text@ =>
     result := native.TTF_CreateText(engine, font, text, 0)
     check(result != 0, "TTF_CreateText")?
     result
