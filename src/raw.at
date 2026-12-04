@@ -21,9 +21,13 @@ type SDL_KeyboardEvent:
     key: ~U32
     repeat: ~Bool
 
+type SDL_GamepadDeviceEvent:
+    which: ~U32
+
 type SDL_Event:
     type: ~U32
     key: ~SDL_KeyboardEvent
+    gdevice: ~SDL_GamepadDeviceEvent
 
 SDL_INIT_VIDEO: U32
 SDL_EVENT_QUIT: CInt
@@ -97,6 +101,39 @@ type SDL_VirtualJoystickDesc:
 
 SDL_INIT_GAMEPAD: U32
 SDL_JOYSTICK_TYPE_GAMEPAD: CInt
+SDL_GAMEPAD_AXIS_LEFTX: CInt
+SDL_GAMEPAD_AXIS_LEFTY: CInt
+SDL_GAMEPAD_AXIS_LEFT_TRIGGER: CInt
+SDL_GAMEPAD_AXIS_RIGHT_TRIGGER: CInt
+SDL_GAMEPAD_BUTTON_SOUTH: CInt
+SDL_GAMEPAD_BUTTON_EAST: CInt
+SDL_GAMEPAD_BUTTON_WEST: CInt
+SDL_GAMEPAD_BUTTON_NORTH: CInt
+SDL_GAMEPAD_BUTTON_START: CInt
+SDL_GAMEPAD_BUTTON_BACK: CInt
+SDL_GAMEPAD_BUTTON_GUIDE: CInt
+SDL_GAMEPAD_BUTTON_MISC1: CInt
+SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: CInt
+SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: CInt
+SDL_GAMEPAD_BUTTON_DPAD_LEFT: CInt
+SDL_GAMEPAD_BUTTON_DPAD_RIGHT: CInt
+SDL_GAMEPAD_BUTTON_DPAD_UP: CInt
+SDL_GAMEPAD_BUTTON_DPAD_DOWN: CInt
+SDL_EVENT_GAMEPAD_ADDED: CInt
+SDL_EVENT_GAMEPAD_REMOVED: CInt
+SDL_EVENT_WINDOW_FOCUS_GAINED: CInt
+SDLK_EQUALS: U32
+SDLK_MINUS: U32
+SDLK_KP_PLUS: U32
+SDLK_KP_MINUS: U32
+SDLK_LEFTBRACKET: U32
+SDL_GetGamepadAxis := (gamepad: ~SDL_Gamepad@, axis: CInt): I16
+SDL_GetGamepadButton := (gamepad: ~SDL_Gamepad@, button: CInt): Bool
+SDL_GetGamepadJoystick := (gamepad: ~SDL_Gamepad@): ~SDL_Joystick@
+type SDL_Joystick
+SDL_SetJoystickVirtualButton := (joystick: ~SDL_Joystick@, button: CInt, down: Bool): Bool
+SDL_SetJoystickVirtualAxis := (joystick: ~SDL_Joystick@, axis: CInt, value: I16): Bool
+SDL_UpdateGamepads := (): Void
 SDL_GetGamepads := (count: ~CInt@): ~U32@
 SDL_OpenGamepad := (id: U32): ~SDL_Gamepad@
 SDL_CloseGamepad := (gamepad: ~SDL_Gamepad@): Void
