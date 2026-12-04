@@ -5,7 +5,16 @@ type SDL_Renderer
 type SDL_Texture
 type SDL_Surface
 type SDL_FlipMode = CUInt
-type SDL_Rect
+type SDL_Rect:
+    x: CInt
+    y: CInt
+    w: CInt
+    h: CInt
+type SDL_Color:
+    r: U8
+    g: U8
+    b: U8
+    a: U8
 
 type SDL_FPoint:
     x: CFloat
@@ -150,3 +159,7 @@ SDL_SetPointerPropertyWithCleanup := (
 SDL_uitoa := (n: CUInt, buffer: ~CChar@, radix: CInt): ~CChar@
 SDL_strlcat := (dst: ~CChar@, src: CChar@, maxlen: CSize): CSize
 SDL_free := (p: ~Void@): Void
+
+type SDL_EventFilter = (~Void@, ~SDL_Event@): Bool
+SDL_INIT_EVENTS: U32
+SDL_SetEventFilter := (filter: SDL_EventFilter, userdata: ~Void@): Void
