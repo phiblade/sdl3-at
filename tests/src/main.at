@@ -2,7 +2,7 @@ import sdl
 import string
 import stdio
 
-missing := (): Bool =>
+missing := (): Bool throws sdl.Error =>
     sdl.loadBMP("this-file-does-not-exist.bmp") ?:
         *: sdl.clearError()
     false
@@ -10,11 +10,11 @@ missing := (): Bool =>
 reject := (data: ~Void@, event: ~sdl.Event@): Bool => false
 accept := (data: ~Void@, event: ~sdl.Event@): Bool => true
 
-invalidGamepad := (): Bool =>
+invalidGamepad := (): Bool throws sdl.Error =>
     sdl.openGamepad(0)?
     false
 
-exercise := (): Int =>
+exercise := (): Int throws sdl.Error =>
     preserved := missing() ?:
         sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_LoadBMP") == 0 and e.message[0] != 0 and sdl.lastError()[0] == 0
     rejectedPad := invalidGamepad() ?:
@@ -37,23 +37,23 @@ exercise := (): Int =>
         accepted := sdl.pushEvent(&filteredEvent)?
         0 if base != 0 and not filtered and accepted and sdl.getEnv("SDL3_AT_UNSET_TEST_VARIABLE") == 0 else 1
 
-fillQueue := (): Bool =>
+fillQueue := (): Bool throws sdl.Error =>
     event: ~sdl.Event := {type = sdl.EventQuit}
     for _ from 0 to 65536: sdl.pushEvent(&event)?
     false
 
-sample := (pad: ~sdl.Gamepad@): Bool =>
+sample := (pad: ~sdl.Gamepad@): Bool throws sdl.Error =>
     joystick := sdl.gamepadJoystick(pad)?
     sdl.setVirtualAxis(joystick, sdl.PadLeftX, 1234)?
     sdl.setVirtualButton(joystick, sdl.PadSouth, true)?
     sdl.updateGamepads()
     sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadButton(pad, sdl.PadSouth)
 
-openPad := (id: U32): Bool =>
+openPad := (id: U32): Bool throws sdl.Error =>
     pad := sdl.openGamepad(id)?
     sample(pad) ?: *: sdl.closeGamepad(pad)
 
-virtualPad := (): Bool =>
+virtualPad := (): Bool throws sdl.Error =>
     device: sdl.VirtualJoystickDesc := {
         version = U32(sizeof(sdl.VirtualJoystickDesc)),
         type = U16(sdl.JoystickGamepad), naxes = 6, nbuttons = 15
@@ -61,14 +61,14 @@ virtualPad := (): Bool =>
     id := sdl.attachVirtualJoystick(&device)?
     openPad(id) ?: *: sdl.detachVirtualJoystick(id)?
 
-checkEventsAndPad := (): Int =>
+checkEventsAndPad := (): Int throws sdl.Error =>
     status := exercise()?
     pad := virtualPad()?
     rejected := fillQueue() ?:
         sdl.Error: (e: sdl.Error) => string.strcmp(e.operation, "SDL_PushEvent") == 0 and e.message[0] != 0
     status if rejected and pad else 1
 
-run := (): Int =>
+run := (): Int throws sdl.Error =>
     sdl.init(sdl.InitEvents | sdl.InitGamepad)?
     checkEventsAndPad() ?: *: sdl.quit()
 
