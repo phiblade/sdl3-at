@@ -1,7 +1,7 @@
-import sdl
-import sdl.ttf
-import string
-import stdio
+import @sdl
+import @sdl.ttf
+import @string
+import @stdio
 
 bmpRoundTrip := (renderer: ~sdl.Renderer@): Bool throws sdl.Error =>
     path := sdl.getEnv("SDL3_AT_TEST_BMP")

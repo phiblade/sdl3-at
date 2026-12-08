@@ -1,5 +1,5 @@
 header "SDL3_ttf/SDL_ttf.h"
-import sdl.raw: SDL_Renderer
+import raw: SDL_Renderer
 
 type TTF_Font
 type TTF_TextEngine

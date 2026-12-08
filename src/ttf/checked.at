@@ -1,7 +1,7 @@
-import sdl.ttf.native
-import sdl.ttf.native: TTF_TextEngine as TextEngine, TTF_Font as Font, TTF_Text as Text
-import sdl.raw
-import sdl.checked: check, OutputSize, Error
+import .native
+import .native: TTF_TextEngine as TextEngine, TTF_Font as Font, TTF_Text as Text
+import raw
+import checked: check, OutputSize, Error
 
 init := (): Void throws Error =>
     check(native.TTF_Init(), "TTF_Init")?
