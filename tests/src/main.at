@@ -1,6 +1,6 @@
-import sdl
-import string
-import stdio
+import @sdl
+import @string
+import @stdio
 
 missing := (): Bool throws sdl.Error =>
     sdl.loadBMP("this-file-does-not-exist.bmp") ?:

@@ -1,4 +1,4 @@
-import sdl.raw
+import raw
 
 struct Error:
     operation: CChar@
