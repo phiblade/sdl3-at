@@ -1,179 +1,170 @@
-import raw
-import raw:
-    SDL_Window,
-    SDL_Renderer,
-    SDL_Texture,
-    SDL_Surface,
-    SDL_Rect,
-    SDL_FRect,
-    SDL_KeyboardEvent,
-    SDL_Event,
-    SDL_INIT_VIDEO,
-    SDL_EVENT_QUIT,
-    SDL_EVENT_WINDOW_CLOSE_REQUESTED,
-    SDL_EVENT_WINDOW_EXPOSED,
-    SDL_EVENT_KEY_DOWN,
-    SDLK_A,
-    SDLK_ESCAPE,
-    SDL_SCALEMODE_NEAREST,
-    SDL_Init,
-    SDL_Quit,
-    SDL_GetError,
-    SDL_getenv,
-    SDL_GetBasePath,
-    SDL_strlcpy,
-    SDL_WaitEvent,
-    SDL_CreateWindowAndRenderer,
-    SDL_DestroyWindow,
-    SDL_DestroyRenderer,
-    SDL_LoadBMP,
-    SDL_DestroySurface,
-    SDL_CreateTextureFromSurface,
-    SDL_DestroyTexture,
-    SDL_SetTextureScaleMode,
-    SDL_SetTextureColorMod,
-    SDL_SetRenderScale,
-    SDL_SetRenderDrawColor,
-    SDL_RenderClear,
-    SDL_RenderFillRect,
-    SDL_RenderRect,
-    SDL_RenderTexture,
-    SDL_RenderTextureRotated,
-    SDL_RenderDebugText,
-    SDL_RenderPresent,
-    SDL_PushEvent,
-    SDL_RenderReadPixels,
-    SDL_SaveBMP,
-import checked:
-    Error,
-    WindowAndRenderer,
-    init,
-    createWindowAndRenderer,
-    getBasePath,
-    waitEvent,
-    pushEvent,
-    loadBMP,
-    loadTextureBMP,
-    drawColor,
-    saveBMP,
-    createTextureFromSurface,
-    setTextureScaleMode,
-    setTextureColorMod,
-    setRenderScale,
-    setRenderDrawColor,
-    renderClear,
-    renderFillRect,
-    renderRect,
-    renderTexture,
-    renderTextureRotated,
-    renderDebugText,
-    renderPresent,
-    renderReadPixels,
-
-import raw:
-    SDL_Window as Window,
-    SDL_Renderer as Renderer,
-    SDL_Texture as Texture,
-    SDL_Surface as Surface,
-    SDL_Rect as Rect,
-    SDL_Color as Color,
-    SDL_FRect as FRect,
-    SDL_FPoint as FPoint,
-    SDL_FlipMode as FlipMode,
-    SDL_FLIP_NONE as FlipNone,
-    SDL_FLIP_HORIZONTAL as FlipHorizontal,
-    SDL_FLIP_VERTICAL as FlipVertical,
-    SDL_Event as Event,
-    SDL_KeyboardEvent as KeyboardEvent,
-    SDL_INIT_VIDEO as InitVideo,
-    SDLK_A as KeyA,
-    SDLK_D as KeyD,
-    SDLK_W as KeyW,
-    SDLK_S as KeyS,
-    SDLK_RIGHTBRACKET as KeyRightBracket,
-    SDLK_BACKSLASH as KeyBackslash,
-    SDLK_RETURN as KeyReturn,
-    SDLK_ESCAPE as KeyEscape,
-    SDL_SCALEMODE_NEAREST as ScaleNearest,
-    SDL_Quit as quit,
-    SDL_DestroyWindow as destroyWindow,
-    SDL_DestroyRenderer as destroyRenderer,
-    SDL_DestroyTexture as destroyTexture,
-    SDL_DestroySurface as destroySurface,
-    SDL_getenv as getEnv,
-    SDL_ClearError as clearError,
-    SDL_GetError as lastError,
-    SDL_strlcpy as copyString,
-    SDL_utf8strlcpy as copyUtf8,
-import events:
-    EventQuit,
-    EventKeyDown,
-    WindowCloseRequested,
-    WindowExposed,
-    EventKeyUp,
-    WindowFocusLost,
-    GamepadAdded,
-    GamepadRemoved,
-    WindowFocusGained,
-import raw:
-    SDLK_TAB as KeyTab,
-    SDLK_R as KeyR,
-    SDL_PollEvent as pollEvent,
-    SDL_GetTicksNS as ticksNS,
-    SDL_DelayNS as delayNS,
-    SDL_rand_bits as randomBits,
-    SDL_Gamepad as Gamepad,
-    SDL_INIT_GAMEPAD as InitGamepad,
-    SDL_GAMEPAD_AXIS_LEFTX as PadLeftX,
-    SDL_GAMEPAD_AXIS_LEFTY as PadLeftY,
-    SDL_GAMEPAD_AXIS_LEFT_TRIGGER as PadLeftTrigger,
-    SDL_GAMEPAD_AXIS_RIGHT_TRIGGER as PadRightTrigger,
-    SDL_GAMEPAD_BUTTON_SOUTH as PadSouth,
-    SDL_GAMEPAD_BUTTON_EAST as PadEast,
-    SDL_GAMEPAD_BUTTON_WEST as PadWest,
-    SDL_GAMEPAD_BUTTON_NORTH as PadNorth,
-    SDL_GAMEPAD_BUTTON_START as PadStart,
-    SDL_GAMEPAD_BUTTON_BACK as PadBack,
-    SDL_GAMEPAD_BUTTON_GUIDE as PadGuide,
-    SDL_GAMEPAD_BUTTON_MISC1 as PadMisc1,
-    SDL_GAMEPAD_BUTTON_LEFT_SHOULDER as PadLeftShoulder,
-    SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER as PadRightShoulder,
-    SDL_GAMEPAD_BUTTON_DPAD_LEFT as PadDpadLeft,
-    SDL_GAMEPAD_BUTTON_DPAD_RIGHT as PadDpadRight,
-    SDL_GAMEPAD_BUTTON_DPAD_UP as PadDpadUp,
-    SDL_GAMEPAD_BUTTON_DPAD_DOWN as PadDpadDown,
-    SDLK_EQUALS as KeyEquals,
-    SDLK_MINUS as KeyMinus,
-    SDLK_KP_PLUS as KeyPadPlus,
-    SDLK_KP_MINUS as KeyPadMinus,
-    SDLK_LEFTBRACKET as KeyLeftBracket,
-    SDL_GetGamepadAxis as gamepadAxis,
-    SDL_GetGamepadButton as gamepadButton,
-    SDL_UpdateGamepads as updateGamepads,
-    SDL_CloseGamepad as closeGamepad,
-    SDL_GetGamepadFromID as findOpenGamepad,
-    SDL_GetKeyboardState as keyboardState,
-    SDL_VirtualJoystickDesc as VirtualJoystickDesc,
-    SDL_JOYSTICK_TYPE_GAMEPAD as JoystickGamepad,
-    SDL_strlcat as appendString,
-    SDL_uitoa as uintToString,
-    SDL_CleanupPropertyCallback as CleanupProperty,
-import checked:
-    GamepadIds,
-    getGamepads,
-    freeGamepads,
-    openGamepad,
-    attachVirtualJoystick,
-    detachVirtualJoystick,
-    OutputSize,
-    renderOutputSize,
-    textureProperties,
-    setPointerPropertyWithCleanup,
-    gamepadJoystick,
-    setVirtualAxis,
-    setVirtualButton,
-import raw:
-    SDL_Joystick as Joystick,
-    SDL_INIT_EVENTS as InitEvents,
-    SDL_EventFilter as EventFilter,
-    SDL_SetEventFilter as setEventFilter,
+alias SDL_Window = raw.SDL_Window
+alias SDL_Renderer = raw.SDL_Renderer
+alias SDL_Texture = raw.SDL_Texture
+alias SDL_Surface = raw.SDL_Surface
+alias SDL_Rect = raw.SDL_Rect
+alias SDL_FRect = raw.SDL_FRect
+alias SDL_KeyboardEvent = raw.SDL_KeyboardEvent
+alias SDL_Event = raw.SDL_Event
+alias SDL_INIT_VIDEO = raw.SDL_INIT_VIDEO
+alias SDL_EVENT_QUIT = raw.SDL_EVENT_QUIT
+alias SDL_EVENT_WINDOW_CLOSE_REQUESTED = raw.SDL_EVENT_WINDOW_CLOSE_REQUESTED
+alias SDL_EVENT_WINDOW_EXPOSED = raw.SDL_EVENT_WINDOW_EXPOSED
+alias SDL_EVENT_KEY_DOWN = raw.SDL_EVENT_KEY_DOWN
+alias SDLK_A = raw.SDLK_A
+alias SDLK_ESCAPE = raw.SDLK_ESCAPE
+alias SDL_SCALEMODE_NEAREST = raw.SDL_SCALEMODE_NEAREST
+alias SDL_Init = raw.SDL_Init
+alias SDL_Quit = raw.SDL_Quit
+alias SDL_GetError = raw.SDL_GetError
+alias SDL_getenv = raw.SDL_getenv
+alias SDL_GetBasePath = raw.SDL_GetBasePath
+alias SDL_strlcpy = raw.SDL_strlcpy
+alias SDL_WaitEvent = raw.SDL_WaitEvent
+alias SDL_CreateWindowAndRenderer = raw.SDL_CreateWindowAndRenderer
+alias SDL_DestroyWindow = raw.SDL_DestroyWindow
+alias SDL_DestroyRenderer = raw.SDL_DestroyRenderer
+alias SDL_LoadBMP = raw.SDL_LoadBMP
+alias SDL_DestroySurface = raw.SDL_DestroySurface
+alias SDL_CreateTextureFromSurface = raw.SDL_CreateTextureFromSurface
+alias SDL_DestroyTexture = raw.SDL_DestroyTexture
+alias SDL_SetTextureScaleMode = raw.SDL_SetTextureScaleMode
+alias SDL_SetTextureColorMod = raw.SDL_SetTextureColorMod
+alias SDL_SetRenderScale = raw.SDL_SetRenderScale
+alias SDL_SetRenderDrawColor = raw.SDL_SetRenderDrawColor
+alias SDL_RenderClear = raw.SDL_RenderClear
+alias SDL_RenderFillRect = raw.SDL_RenderFillRect
+alias SDL_RenderRect = raw.SDL_RenderRect
+alias SDL_RenderTexture = raw.SDL_RenderTexture
+alias SDL_RenderTextureRotated = raw.SDL_RenderTextureRotated
+alias SDL_RenderDebugText = raw.SDL_RenderDebugText
+alias SDL_RenderPresent = raw.SDL_RenderPresent
+alias SDL_PushEvent = raw.SDL_PushEvent
+alias SDL_RenderReadPixels = raw.SDL_RenderReadPixels
+alias SDL_SaveBMP = raw.SDL_SaveBMP
+alias Error = checked.Error
+alias WindowAndRenderer = checked.WindowAndRenderer
+alias init = checked.init
+alias createWindowAndRenderer = checked.createWindowAndRenderer
+alias getBasePath = checked.getBasePath
+alias waitEvent = checked.waitEvent
+alias pushEvent = checked.pushEvent
+alias loadBMP = checked.loadBMP
+alias loadTextureBMP = checked.loadTextureBMP
+alias drawColor = checked.drawColor
+alias saveBMP = checked.saveBMP
+alias createTextureFromSurface = checked.createTextureFromSurface
+alias setTextureScaleMode = checked.setTextureScaleMode
+alias setTextureColorMod = checked.setTextureColorMod
+alias setRenderScale = checked.setRenderScale
+alias setRenderDrawColor = checked.setRenderDrawColor
+alias renderClear = checked.renderClear
+alias renderFillRect = checked.renderFillRect
+alias renderRect = checked.renderRect
+alias renderTexture = checked.renderTexture
+alias renderTextureRotated = checked.renderTextureRotated
+alias renderDebugText = checked.renderDebugText
+alias renderPresent = checked.renderPresent
+alias renderReadPixels = checked.renderReadPixels
+alias Window = raw.SDL_Window
+alias Renderer = raw.SDL_Renderer
+alias Texture = raw.SDL_Texture
+alias Surface = raw.SDL_Surface
+alias Rect = raw.SDL_Rect
+alias Color = raw.SDL_Color
+alias FRect = raw.SDL_FRect
+alias FPoint = raw.SDL_FPoint
+alias FlipMode = raw.SDL_FlipMode
+alias FlipNone = raw.SDL_FLIP_NONE
+alias FlipHorizontal = raw.SDL_FLIP_HORIZONTAL
+alias FlipVertical = raw.SDL_FLIP_VERTICAL
+alias Event = raw.SDL_Event
+alias KeyboardEvent = raw.SDL_KeyboardEvent
+alias InitVideo = raw.SDL_INIT_VIDEO
+alias KeyA = raw.SDLK_A
+alias KeyD = raw.SDLK_D
+alias KeyW = raw.SDLK_W
+alias KeyS = raw.SDLK_S
+alias KeyRightBracket = raw.SDLK_RIGHTBRACKET
+alias KeyBackslash = raw.SDLK_BACKSLASH
+alias KeyReturn = raw.SDLK_RETURN
+alias KeyEscape = raw.SDLK_ESCAPE
+alias ScaleNearest = raw.SDL_SCALEMODE_NEAREST
+alias quit = raw.SDL_Quit
+alias destroyWindow = raw.SDL_DestroyWindow
+alias destroyRenderer = raw.SDL_DestroyRenderer
+alias destroyTexture = raw.SDL_DestroyTexture
+alias destroySurface = raw.SDL_DestroySurface
+alias getEnv = raw.SDL_getenv
+alias clearError = raw.SDL_ClearError
+alias lastError = raw.SDL_GetError
+alias copyString = raw.SDL_strlcpy
+alias copyUtf8 = raw.SDL_utf8strlcpy
+alias EventQuit = events.EventQuit
+alias EventKeyDown = events.EventKeyDown
+alias WindowCloseRequested = events.WindowCloseRequested
+alias WindowExposed = events.WindowExposed
+alias EventKeyUp = events.EventKeyUp
+alias WindowFocusLost = events.WindowFocusLost
+alias GamepadAdded = events.GamepadAdded
+alias GamepadRemoved = events.GamepadRemoved
+alias WindowFocusGained = events.WindowFocusGained
+alias KeyTab = raw.SDLK_TAB
+alias KeyR = raw.SDLK_R
+alias pollEvent = raw.SDL_PollEvent
+alias ticksNS = raw.SDL_GetTicksNS
+alias delayNS = raw.SDL_DelayNS
+alias randomBits = raw.SDL_rand_bits
+alias Gamepad = raw.SDL_Gamepad
+alias InitGamepad = raw.SDL_INIT_GAMEPAD
+alias PadLeftX = raw.SDL_GAMEPAD_AXIS_LEFTX
+alias PadLeftY = raw.SDL_GAMEPAD_AXIS_LEFTY
+alias PadLeftTrigger = raw.SDL_GAMEPAD_AXIS_LEFT_TRIGGER
+alias PadRightTrigger = raw.SDL_GAMEPAD_AXIS_RIGHT_TRIGGER
+alias PadSouth = raw.SDL_GAMEPAD_BUTTON_SOUTH
+alias PadEast = raw.SDL_GAMEPAD_BUTTON_EAST
+alias PadWest = raw.SDL_GAMEPAD_BUTTON_WEST
+alias PadNorth = raw.SDL_GAMEPAD_BUTTON_NORTH
+alias PadStart = raw.SDL_GAMEPAD_BUTTON_START
+alias PadBack = raw.SDL_GAMEPAD_BUTTON_BACK
+alias PadGuide = raw.SDL_GAMEPAD_BUTTON_GUIDE
+alias PadMisc1 = raw.SDL_GAMEPAD_BUTTON_MISC1
+alias PadLeftShoulder = raw.SDL_GAMEPAD_BUTTON_LEFT_SHOULDER
+alias PadRightShoulder = raw.SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER
+alias PadDpadLeft = raw.SDL_GAMEPAD_BUTTON_DPAD_LEFT
+alias PadDpadRight = raw.SDL_GAMEPAD_BUTTON_DPAD_RIGHT
+alias PadDpadUp = raw.SDL_GAMEPAD_BUTTON_DPAD_UP
+alias PadDpadDown = raw.SDL_GAMEPAD_BUTTON_DPAD_DOWN
+alias KeyEquals = raw.SDLK_EQUALS
+alias KeyMinus = raw.SDLK_MINUS
+alias KeyPadPlus = raw.SDLK_KP_PLUS
+alias KeyPadMinus = raw.SDLK_KP_MINUS
+alias KeyLeftBracket = raw.SDLK_LEFTBRACKET
+alias gamepadAxis = raw.SDL_GetGamepadAxis
+alias gamepadButton = raw.SDL_GetGamepadButton
+alias updateGamepads = raw.SDL_UpdateGamepads
+alias closeGamepad = raw.SDL_CloseGamepad
+alias findOpenGamepad = raw.SDL_GetGamepadFromID
+alias keyboardState = raw.SDL_GetKeyboardState
+alias VirtualJoystickDesc = raw.SDL_VirtualJoystickDesc
+alias JoystickGamepad = raw.SDL_JOYSTICK_TYPE_GAMEPAD
+alias appendString = raw.SDL_strlcat
+alias uintToString = raw.SDL_uitoa
+alias CleanupProperty = raw.SDL_CleanupPropertyCallback
+alias GamepadIds = checked.GamepadIds
+alias getGamepads = checked.getGamepads
+alias freeGamepads = checked.freeGamepads
+alias openGamepad = checked.openGamepad
+alias attachVirtualJoystick = checked.attachVirtualJoystick
+alias detachVirtualJoystick = checked.detachVirtualJoystick
+alias OutputSize = checked.OutputSize
+alias renderOutputSize = checked.renderOutputSize
+alias textureProperties = checked.textureProperties
+alias setPointerPropertyWithCleanup = checked.setPointerPropertyWithCleanup
+alias gamepadJoystick = checked.gamepadJoystick
+alias setVirtualAxis = checked.setVirtualAxis
+alias setVirtualButton = checked.setVirtualButton
+alias Joystick = raw.SDL_Joystick
+alias InitEvents = raw.SDL_INIT_EVENTS
+alias EventFilter = raw.SDL_EventFilter
+alias setEventFilter = raw.SDL_SetEventFilter

@@ -1,6 +1,6 @@
 # sdl3-at
 
-An alpha binding for SDL3 windowing, 2D rendering, events, gamepads, and optional SDL3_ttf text. Window setup, event handling, BMP loading, and rendering expose checked exceptions. Use `sdl.Window`, `sdl.Event`, `sdl.EventKeyDown`, and `sdl.destroyWindow` directly. Releasing a handle and quitting SDL return `Void`. `sdl.getEnv` returns a borrowed pointer or null. The native `SDL_*` names are also available. At checks their declarations against the installed SDL header. [Checked calls](src/checked.at) · [Native declarations](src/raw.at)
+An alpha binding for SDL3 windowing, 2D rendering, events, gamepads, and optional SDL3_ttf text. Window setup, event handling, BMP loading, and rendering expose checked exceptions. Use `$sdl.Window`, `$sdl.Event`, `$sdl.EventKeyDown`, and `$sdl.destroyWindow` directly. Releasing a handle and quitting SDL return `Void`. `$sdl.getEnv` returns a borrowed pointer or null. The native `SDL_*` names are also available. At checks their declarations against the installed SDL header. [Checked calls](src/checked.at) · [Native declarations](src/raw.at)
 
 ## Use it
 
@@ -16,20 +16,17 @@ ap add phiblade/sdl3-at --as sdl
 This `src/main.at` propagates a video initialization failure with `?` and prints SDL’s diagnostic at the entry point.
 
 ```text
-import sdl
-import stdio
-
 start := (): Int =>
-    sdl.init(sdl.InitVideo)?
-    sdl.quit()
+    $sdl.init($sdl.InitVideo)?
+    $sdl.quit()
     0
 
 start() ?:
-    sdl.Error: (error: sdl.Error) =>
-        stdio.fputs(error.operation, stdio.stderr)
-        stdio.fputs(": ", stdio.stderr)
-        stdio.fputs(error.message, stdio.stderr)
-        stdio.fputc(b"\n", stdio.stderr)
+    $sdl.Error: (error: $sdl.Error) =>
+        $stdio.fputs(error.operation, $stdio.stderr)
+        $stdio.fputs(": ", $stdio.stderr)
+        $stdio.fputs(error.message, $stdio.stderr)
+        $stdio.fputc(b"\n", $stdio.stderr)
         1
 ```
 
@@ -37,9 +34,9 @@ Build with `ap build` and run `./bin/main`. The binding’s manifest supplies th
 
 ## Error handling
 
-Each checked call uses SDL’s return value to detect failure. On failure, `sdl.Error` records the native operation name and copies up to 255 bytes of the UTF-8 message from `SDL_GetError()`. That copy survives other SDL calls during `*:` cleanup.
+Each checked call uses SDL’s return value to detect failure. On failure, `$sdl.Error` records the native operation name and copies up to 255 bytes of the UTF-8 message from `SDL_GetError()`. That copy survives other SDL calls during `*:` cleanup.
 
-`sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `sdl.Error`. An unset environment variable is also ordinary absence and `sdl.getEnv(name)` returns a null pointer.
+`$sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `$sdl.Error`. An unset environment variable is also ordinary absence and `$sdl.getEnv(name)` returns a null pointer.
 
 `gamepadJoystick(pad)?` borrows the underlying joystick while its gamepad is open. `setVirtualAxis` and `setVirtualButton` raise checked errors on failure. Call `updateGamepads()` to publish the new virtual state before sampling it.
 
@@ -48,30 +45,30 @@ Each checked call uses SDL’s return value to detect failure. On failure, `sdl.
 ## Render with owned resources
 
 ```text
-paint := (renderer: ~sdl.Renderer@, texture: ~sdl.Texture@): Void =>
-    sdl.drawColor(renderer, {r = 24, g = 67, b = 71, a = 255})?
-    sdl.renderClear(renderer)?
-    sdl.renderTexture(renderer, texture, 0, 0)?
-    sdl.renderPresent(renderer)?
+paint := (renderer: ~$sdl.Renderer@, texture: ~$sdl.Texture@): Void =>
+    $sdl.drawColor(renderer, {r = 24, g = 67, b = 71, a = 255})?
+    $sdl.renderClear(renderer)?
+    $sdl.renderTexture(renderer, texture, 0, 0)?
+    $sdl.renderPresent(renderer)?
 
-frame := (renderer: ~sdl.Renderer@, path: CChar@): Void =>
-    texture := sdl.loadTextureBMP(renderer, path)?
-    paint(renderer, texture) ?: *: sdl.destroyTexture(texture)
+frame := (renderer: ~$sdl.Renderer@, path: CChar@): Void =>
+    texture := $sdl.loadTextureBMP(renderer, path)?
+    paint(renderer, texture) ?: *: $sdl.destroyTexture(texture)
 ```
 
 `loadTextureBMP` releases its intermediate surface on every exit. The caller owns the texture. `drawColor` accepts an SDL color by value, so a caller can choose a color before making the draw call.
 
 ## SDL3_ttf
 
-Add `sdl3-ttf` to your application’s `pkg-config` list and use `import sdl.ttf`. Core-only applications require SDL3 alone. After initializing SDL, call `ttf.init()?`, open a font, and create a text engine for the renderer. Keep the renderer, engine, and font alive while their text is in use.
+Add `sdl3-ttf` to your application’s `pkg-config` list and reference `$sdl.ttf`. Core-only applications require SDL3 alone. After initializing SDL, call `$sdl.ttf.init()?`, open a font, and create a text engine for the renderer. Keep the renderer, engine, and font alive while their text is in use.
 
 ```text
-label := (engine: ~ttf.TextEngine@, font: ~ttf.Font@): Void =>
-    text := ttf.createText(engine, font, "Warlock")?
-    ttf.drawText(text, 12, 8) ?: *: ttf.destroyText(text)
+label := (engine: ~$sdl.ttf.TextEngine@, font: ~$sdl.ttf.Font@): Void =>
+    text := $sdl.ttf.createText(engine, font, "Warlock")?
+    $sdl.ttf.drawText(text, 12, 8) ?: *: $sdl.ttf.destroyText(text)
 ```
 
-`textSize(text)?` returns width and height by value, and `setText(text, value)?` updates a UTF-8 string. Destroy text before closing its font or destroying its engine. Destroy a renderer text engine before its renderer. Pair each successful `ttf.init()?` with `ttf.quit()`. TTF operations report the same copied `sdl.Error` diagnostic as core operations. [Complete resource lifecycle](tests/ttf/src/main.at)
+`textSize(text)?` returns width and height by value, and `setText(text, value)?` updates a UTF-8 string. Destroy text before closing its font or destroying its engine. Destroy a renderer text engine before its renderer. Pair each successful `$sdl.ttf.init()?` with `$sdl.ttf.quit()`. TTF operations report the same copied `$sdl.Error` diagnostic as core operations. [Complete resource lifecycle](tests/ttf/src/main.at)
 
 ## SDK coverage
 

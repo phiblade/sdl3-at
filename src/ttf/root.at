@@ -1,16 +1,14 @@
-import .native:
-    TTF_Font as Font,
-    TTF_TextEngine as TextEngine,
-    TTF_Text as Text,
-    TTF_DestroyText as destroyText,
-    TTF_DestroyRendererTextEngine as destroyRendererTextEngine,
-    TTF_CloseFont as closeFont,
-    TTF_Quit as quit,
-import .checked:
-    init,
-    openFont,
-    createRendererTextEngine,
-    createText,
-    setText,
-    textSize,
-    drawText,
+alias Font = native.TTF_Font
+alias TextEngine = native.TTF_TextEngine
+alias Text = native.TTF_Text
+alias destroyText = native.TTF_DestroyText
+alias destroyRendererTextEngine = native.TTF_DestroyRendererTextEngine
+alias closeFont = native.TTF_CloseFont
+alias quit = native.TTF_Quit
+alias init = checked.init
+alias openFont = checked.openFont
+alias createRendererTextEngine = checked.createRendererTextEngine
+alias createText = checked.createText
+alias setText = checked.setText
+alias textSize = checked.textSize
+alias drawText = checked.drawText

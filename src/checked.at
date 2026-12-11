@@ -1,5 +1,3 @@
-import raw
-
 struct Error:
     operation: CChar@
     message: ~CChar[256]
@@ -10,7 +8,8 @@ snapshot := (operation: CChar@, message: CChar@): Error =>
     error
 
 check := (ok: Bool, operation: CChar@): Bool throws Error =>
-    unless ok: throw snapshot(operation, raw.SDL_GetError())
+    unless ok:
+        throw snapshot(operation, raw.SDL_GetError())
     true
 
 init := (flags: U32): Bool throws Error =>
@@ -20,11 +19,16 @@ struct WindowAndRenderer:
     window: ~raw.SDL_Window@
     renderer: ~raw.SDL_Renderer@
 
-createWindowAndRenderer := (title: CChar@, width: CInt, height: CInt, flags: U64): WindowAndRenderer throws
-    Error =>
+createWindowAndRenderer := (
+        title: CChar@,
+        width: CInt,
+        height: CInt,
+        flags: U64
+): WindowAndRenderer throws Error =>
     window: ~raw.SDL_Window~@ := 0
     renderer: ~raw.SDL_Renderer~@ := 0
-    check(raw.SDL_CreateWindowAndRenderer(title, width, height, flags, &window, &renderer), "SDL_CreateWindowAndRenderer")?
+    check(raw.SDL_CreateWindowAndRenderer(title, width, height, flags, &window, &renderer),
+          "SDL_CreateWindowAndRenderer")?
     {window, renderer}
 
 getBasePath := (): CChar@ throws Error =>
@@ -41,7 +45,8 @@ pushEvent := (event: ~raw.SDL_Event@): Bool throws Error =>
     queued := raw.SDL_PushEvent(event)
     unless queued:
         message := raw.SDL_GetError()
-        if message[0] != 0: throw snapshot("SDL_PushEvent", message)
+        if message[0] != 0:
+            throw snapshot("SDL_PushEvent", message)
     queued
 
 loadBMP := (path: CChar@): ~raw.SDL_Surface@ throws Error =>
@@ -60,8 +65,10 @@ drawColor := (renderer: ~raw.SDL_Renderer@, color: raw.SDL_Color): Void throws E
 saveBMP := (surface: ~raw.SDL_Surface@, path: CChar@): Bool throws Error =>
     check(raw.SDL_SaveBMP(surface, path), "SDL_SaveBMP")?
 
-createTextureFromSurface := (renderer: ~raw.SDL_Renderer@, surface: ~raw.SDL_Surface@): ~raw.SDL_Texture@ throws
-    Error =>
+createTextureFromSurface := (
+        renderer: ~raw.SDL_Renderer@,
+        surface: ~raw.SDL_Surface@
+): ~raw.SDL_Texture@ throws Error =>
     texture := raw.SDL_CreateTextureFromSurface(renderer, surface)
     check(texture != 0, "SDL_CreateTextureFromSurface")?
     texture
@@ -75,8 +82,13 @@ setTextureColorMod := (texture: ~raw.SDL_Texture@, r: U8, g: U8, b: U8): Bool th
 setRenderScale := (renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat): Bool throws Error =>
     check(raw.SDL_SetRenderScale(renderer, x, y), "SDL_SetRenderScale")?
 
-setRenderDrawColor := (renderer: ~raw.SDL_Renderer@, r: U8, g: U8, b: U8, a: U8): Bool throws
-    Error =>
+setRenderDrawColor := (
+        renderer: ~raw.SDL_Renderer@,
+        r: U8,
+        g: U8,
+        b: U8,
+        a: U8
+): Bool throws Error =>
     check(raw.SDL_SetRenderDrawColor(renderer, r, g, b, a), "SDL_SetRenderDrawColor")?
 
 renderClear := (renderer: ~raw.SDL_Renderer@): Bool throws Error =>
@@ -88,27 +100,41 @@ renderFillRect := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@): Bool thr
 renderRect := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_FRect@): Bool throws Error =>
     check(raw.SDL_RenderRect(renderer, rect), "SDL_RenderRect")?
 
-renderTexture := (renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@, dst: raw.SDL_FRect@): Bool throws
-    Error =>
+renderTexture := (
+        renderer: ~raw.SDL_Renderer@,
+        texture: ~raw.SDL_Texture@,
+        src: raw.SDL_FRect@,
+        dst: raw.SDL_FRect@
+): Bool throws Error =>
     check(raw.SDL_RenderTexture(renderer, texture, src, dst), "SDL_RenderTexture")?
 
 renderTextureRotated := (
-    renderer: ~raw.SDL_Renderer@, texture: ~raw.SDL_Texture@, src: raw.SDL_FRect@,
-    dst: raw.SDL_FRect@, angle: CDouble, center: raw.SDL_FPoint@, flip: CInt
+        renderer: ~raw.SDL_Renderer@,
+        texture: ~raw.SDL_Texture@,
+        src: raw.SDL_FRect@,
+        dst: raw.SDL_FRect@,
+        angle: CDouble,
+        center: raw.SDL_FPoint@,
+        flip: CInt
 ): Bool throws Error =>
     check(raw.SDL_RenderTextureRotated(renderer, texture, src, dst, angle,
-                                       center, raw.SDL_FlipMode(flip)),
-          "SDL_RenderTextureRotated")?
+                                       center, raw.SDL_FlipMode(flip)), "SDL_RenderTextureRotated")?
 
-renderDebugText := (renderer: ~raw.SDL_Renderer@, x: CFloat, y: CFloat, label: CChar@): Bool throws
-    Error =>
+renderDebugText := (
+        renderer: ~raw.SDL_Renderer@,
+        x: CFloat,
+        y: CFloat,
+        label: CChar@
+): Bool throws Error =>
     check(raw.SDL_RenderDebugText(renderer, x, y, label), "SDL_RenderDebugText")?
 
 renderPresent := (renderer: ~raw.SDL_Renderer@): Bool throws Error =>
     check(raw.SDL_RenderPresent(renderer), "SDL_RenderPresent")?
 
-renderReadPixels := (renderer: ~raw.SDL_Renderer@, rect: raw.SDL_Rect@): ~raw.SDL_Surface@ throws
-    Error =>
+renderReadPixels := (
+        renderer: ~raw.SDL_Renderer@,
+        rect: raw.SDL_Rect@
+): ~raw.SDL_Surface@ throws Error =>
     surface := raw.SDL_RenderReadPixels(renderer, rect)
     check(surface != 0, "SDL_RenderReadPixels")?
     surface
@@ -147,8 +173,7 @@ struct OutputSize:
 renderOutputSize := (renderer: ~raw.SDL_Renderer@): OutputSize throws Error =>
     width: ~CInt := 0
     height: ~CInt := 0
-    check(raw.SDL_GetRenderOutputSize(renderer, &width, &height),
-          "SDL_GetRenderOutputSize")?
+    check(raw.SDL_GetRenderOutputSize(renderer, &width, &height), "SDL_GetRenderOutputSize")?
     {width, height}
 
 textureProperties := (texture: ~raw.SDL_Texture@): U32 throws Error =>
@@ -157,11 +182,13 @@ textureProperties := (texture: ~raw.SDL_Texture@): U32 throws Error =>
     props
 
 setPointerPropertyWithCleanup := (
-    properties: U32, name: CChar@, value: ~Void@,
-    cleanup: raw.SDL_CleanupPropertyCallback, userdata: ~Void@
+        properties: U32,
+        name: CChar@,
+        value: ~Void@,
+        cleanup: raw.SDL_CleanupPropertyCallback,
+        userdata: ~Void@
 ): Bool throws Error =>
-    check(raw.SDL_SetPointerPropertyWithCleanup(properties, name, value,
-                                                cleanup, userdata),
+    check(raw.SDL_SetPointerPropertyWithCleanup(properties, name, value, cleanup, userdata),
           "SDL_SetPointerPropertyWithCleanup")?
 
 gamepadJoystick := (pad: ~raw.SDL_Gamepad@): ~raw.SDL_Joystick@ throws Error =>
@@ -170,9 +197,7 @@ gamepadJoystick := (pad: ~raw.SDL_Gamepad@): ~raw.SDL_Joystick@ throws Error =>
     joystick
 
 setVirtualAxis := (joystick: ~raw.SDL_Joystick@, axis: Int, value: I16): Void throws Error =>
-    check(raw.SDL_SetJoystickVirtualAxis(joystick, axis, value),
-          "SDL_SetJoystickVirtualAxis")?
+    check(raw.SDL_SetJoystickVirtualAxis(joystick, axis, value), "SDL_SetJoystickVirtualAxis")?
 
 setVirtualButton := (joystick: ~raw.SDL_Joystick@, button: Int, down: Bool): Void throws Error =>
-    check(raw.SDL_SetJoystickVirtualButton(joystick, button, down),
-          "SDL_SetJoystickVirtualButton")?
+    check(raw.SDL_SetJoystickVirtualButton(joystick, button, down), "SDL_SetJoystickVirtualButton")?

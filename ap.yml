@@ -2,3 +2,5 @@ name: sdl3-at
 as: sdl
 pkg-config:
   - sdl3
+dependencies:
+  sdlCore: {directory: src}
