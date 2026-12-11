@@ -4,7 +4,7 @@ An alpha binding for SDL3 windowing, 2D rendering, events, gamepads, and optiona
 
 ## Use it
 
-Use At revision `52c91a1` and ap revision `8e1b2c4` or later for the binding’s internal project alias. [At compiler](https://github.com/phiblade/at/commit/52c91a109c8483bb83bdd3f09c8a4db8f645cb09) · [ap](https://github.com/phiblade/ap/commit/8e1b2c46666cd280ad607749b0dfa3a483884643)
+Use At revision `7de20a2` and ap revision `8e1b2c4` or later for the binding’s internal project alias. [At compiler](https://github.com/phiblade/at/commit/7de20a279f866c352cecd2fe01a7d2631016addb) · [ap](https://github.com/phiblade/ap/commit/8e1b2c46666cd280ad607749b0dfa3a483884643)
 
 Install the native SDL 3.2 or later development library and pkg-config. On macOS, `brew install sdl3 pkg-config` supplies both. From your At project, check that the SDK is visible and add the binding.
 
