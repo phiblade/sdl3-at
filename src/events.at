@@ -1,5 +1,3 @@
-import raw
-
 # SDL_Event.type is a Uint32. The SDL event constants are C enum values.
 EventQuit: U32 := U32(raw.SDL_EVENT_QUIT)
 EventKeyDown: U32 := U32(raw.SDL_EVENT_KEY_DOWN)

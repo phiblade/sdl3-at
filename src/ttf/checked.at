@@ -1,7 +1,9 @@
-import .native
-import .native: TTF_TextEngine as TextEngine, TTF_Font as Font, TTF_Text as Text
-import raw
-import checked: check, OutputSize, Error
+alias TextEngine = native.TTF_TextEngine
+alias Font = native.TTF_Font
+alias Text = native.TTF_Text
+alias check = $sdlCore.checked.check
+alias OutputSize = $sdlCore.checked.OutputSize
+alias Error = $sdlCore.checked.Error
 
 init := (): Void throws Error =>
     check(native.TTF_Init(), "TTF_Init")?
@@ -11,7 +13,7 @@ openFont := (file: CChar@, points: Float): ~Font@ throws Error =>
     check(font != 0, "TTF_OpenFont")?
     font
 
-createRendererTextEngine := (renderer: ~raw.SDL_Renderer@): ~TextEngine@ throws Error =>
+createRendererTextEngine := (renderer: ~$sdlCore.raw.SDL_Renderer@): ~TextEngine@ throws Error =>
     engine := native.TTF_CreateRendererTextEngine(renderer)
     check(engine != 0, "TTF_CreateRendererTextEngine")?
     engine

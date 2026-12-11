@@ -1,5 +1,5 @@
 header "SDL3_ttf/SDL_ttf.h"
-import raw: SDL_Renderer
+alias SDL_Renderer = $sdlCore.raw.SDL_Renderer
 
 type TTF_Font
 type TTF_TextEngine
@@ -11,8 +11,12 @@ TTF_OpenFont := (file: CChar@, points: CFloat): ~TTF_Font@
 TTF_CloseFont := (font: ~TTF_Font@): Void
 TTF_CreateRendererTextEngine := (renderer: ~SDL_Renderer@): ~TTF_TextEngine@
 TTF_DestroyRendererTextEngine := (engine: ~TTF_TextEngine@): Void
-TTF_CreateText := (engine: ~TTF_TextEngine@, font: ~TTF_Font@, text: CChar@,
-                   length: CSize): ~TTF_Text@
+TTF_CreateText := (
+        engine: ~TTF_TextEngine@,
+        font: ~TTF_Font@,
+        text: CChar@,
+        length: CSize
+): ~TTF_Text@
 TTF_DestroyText := (text: ~TTF_Text@): Void
 TTF_SetTextString := (text: ~TTF_Text@, value: CChar@, length: CSize): Bool
 TTF_GetTextSize := (text: ~TTF_Text@, width: ~CInt@, height: ~CInt@): Bool
