@@ -4,7 +4,7 @@ type SDL_Window
 type SDL_Renderer
 type SDL_Texture
 type SDL_Surface
-type SDL_FlipMode = CUInt
+alias SDL_FlipMode = CUInt
 type SDL_Rect:
     x: CInt
     y: CInt
@@ -101,7 +101,7 @@ SDL_SaveBMP := (surface: ~SDL_Surface@, path: CChar@): Bool
 SDL_rand_bits := (): U32
 
 type SDL_Gamepad
-type SDL_CleanupPropertyCallback = (~Void@, ~Void@): Void
+alias SDL_CleanupPropertyCallback = (~Void@, ~Void@): Void
 type SDL_VirtualJoystickDesc:
     version: U32
     type: U16
@@ -160,6 +160,6 @@ SDL_uitoa := (n: CUInt, buffer: ~CChar@, radix: CInt): ~CChar@
 SDL_strlcat := (dst: ~CChar@, src: CChar@, maxlen: CSize): CSize
 SDL_free := (p: ~Void@): Void
 
-type SDL_EventFilter = (~Void@, ~SDL_Event@): Bool
+alias SDL_EventFilter = (~Void@, ~SDL_Event@): Bool
 SDL_INIT_EVENTS: U32
 SDL_SetEventFilter := (filter: SDL_EventFilter, userdata: ~Void@): Void
