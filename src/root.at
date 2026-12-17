@@ -88,6 +88,7 @@ alias FlipHorizontal = raw.SDL_FLIP_HORIZONTAL
 alias FlipVertical = raw.SDL_FLIP_VERTICAL
 alias Event = raw.SDL_Event
 alias KeyboardEvent = raw.SDL_KeyboardEvent
+alias KeySpace = raw.SDLK_SPACE
 alias InitVideo = raw.SDL_INIT_VIDEO
 alias KeyA = raw.SDLK_A
 alias KeyD = raw.SDLK_D

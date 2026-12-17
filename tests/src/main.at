@@ -106,6 +106,10 @@ video := (): Bool throws sdl.Error =>
         sdl.destroyWindow(pair.window)
 
 checkBinding := (): Int throws sdl.Error =>
+    event: ~sdl.Event := {type = sdl.EventKeyDown}
+    event.key.key = sdl.KeySpace
+    unless event.key.key == 32:
+        return 1
     unless video()?:
         return 1
     status := exercise()?
