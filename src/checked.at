@@ -65,6 +65,25 @@ drawColor := (renderer: ~raw.SDL_Renderer@, color: raw.SDL_Color): Void throws E
 saveBMP := (surface: ~raw.SDL_Surface@, path: CChar@): Bool throws Error =>
     check(raw.SDL_SaveBMP(surface, path), "SDL_SaveBMP")?
 
+createTexture := (
+        renderer: ~raw.SDL_Renderer@,
+        format: CInt,
+        access: CInt,
+        width: CInt,
+        height: CInt
+): ~raw.SDL_Texture@ throws Error =>
+    texture := raw.SDL_CreateTexture(renderer, CUInt(format), CUInt(access), width, height)
+    check(texture != 0, "SDL_CreateTexture")?
+    texture
+
+updateTexture := (
+        texture: ~raw.SDL_Texture@,
+        rect: raw.SDL_Rect@,
+        pixels: Void@,
+        pitch: CInt
+): Bool throws Error =>
+    check(raw.SDL_UpdateTexture(texture, rect, pixels, pitch), "SDL_UpdateTexture")?
+
 createTextureFromSurface := (
         renderer: ~raw.SDL_Renderer@,
         surface: ~raw.SDL_Surface@

@@ -55,6 +55,10 @@ SDLK_RIGHTBRACKET: U32
 SDLK_BACKSLASH: U32
 SDLK_RETURN: U32
 SDLK_ESCAPE: U32
+SDL_PIXELFORMAT_RGBA32: CInt
+SDL_TEXTUREACCESS_STATIC: CInt
+SDL_TEXTUREACCESS_STREAMING: CInt
+SDL_TEXTUREACCESS_TARGET: CInt
 SDL_SCALEMODE_NEAREST: CInt
 SDL_FLIP_NONE: CInt
 SDL_FLIP_HORIZONTAL: CInt
@@ -77,6 +81,12 @@ SDL_DestroyWindow := (window: ~SDL_Window@): Void
 SDL_DestroyRenderer := (renderer: ~SDL_Renderer@): Void
 SDL_LoadBMP := (path: CChar@): ~SDL_Surface@
 SDL_DestroySurface := (surface: ~SDL_Surface@): Void
+SDL_CreateTexture := (
+    renderer: ~SDL_Renderer@, format: CUInt, access: CUInt, w: CInt, h: CInt
+): ~SDL_Texture@
+SDL_UpdateTexture := (
+    texture: ~SDL_Texture@, rect: SDL_Rect@, pixels: Void@, pitch: CInt
+): Bool
 SDL_CreateTextureFromSurface := (renderer: ~SDL_Renderer@, surface: ~SDL_Surface@): ~SDL_Texture@
 SDL_DestroyTexture := (texture: ~SDL_Texture@): Void
 SDL_SetTextureScaleMode := (texture: ~SDL_Texture@, mode: CInt): Bool
