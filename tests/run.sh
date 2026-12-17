@@ -11,7 +11,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' 0
 for profile in --debug --release; do
     ap build "$profile"
-    ./bin/main
+    SDL_VIDEO_DRIVER=dummy SDL_RENDER_DRIVER=software ./bin/main
     if [ -n "$font" ]; then
         (cd ttf && ap build "$profile" && SDL_VIDEO_DRIVER=dummy SDL_RENDER_DRIVER=software \
             SDL3_AT_TEST_FONT="$font" SDL3_AT_TEST_BMP="$scratch/roundtrip.bmp" ./bin/main)

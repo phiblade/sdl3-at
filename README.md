@@ -58,6 +58,10 @@ frame := (renderer: ~$sdl.Renderer@, path: CChar@): Void =>
 
 `loadTextureBMP` releases its intermediate surface on every exit. The caller owns the texture. `drawColor` accepts an SDL color by value, so a caller can choose a color before making the draw call.
 
+## Uploading pixels
+
+Use `sdl.createTexture(renderer, sdl.PixelFormatRGBA32, sdl.TextureAccessStreaming, w, h)?` for an RGBA byte buffer. Pass a pointer to the first pixel and the number of bytes between rows to `sdl.updateTexture(texture, 0, pixels, pitch)?`. For a partial upload, pass a rectangle pointer in place of `0` and point the pixels at the start of that region. The caller owns the buffer and releases the texture with `sdl.destroyTexture(texture)`. Both checked calls copy SDL's diagnostic on failure.
+
 ## SDL3_ttf
 
 Add `sdl3-ttf` to your application’s `pkg-config` list and reference `$sdl.ttf`. Core-only applications require SDL3 alone. After initializing SDL, call `$sdl.ttf.init()?`, open a font, and create a text engine for the renderer. Keep the renderer, engine, and font alive while their text is in use.
@@ -72,11 +76,11 @@ label := (engine: ~$sdl.ttf.TextEngine@, font: ~$sdl.ttf.Font@): Void =>
 
 ## SDK coverage
 
-With SDL 3.2.10 and SDL3_ttf 3.2.2, the binding declares 54 of 1,234 public SDL functions and 11 of 117 TTF functions. The inventory counts distinct `SDL_*` and `TTF_*` function declarations marked `SDL_DECLSPEC` and `SDLCALL` in the installed public headers. [SDL declarations](src/raw.at) · [TTF declarations](src/ttf/native.at)
+With SDL 3.2.10 and SDL3_ttf 3.2.2, the binding declares 56 of 1,234 public SDL functions and 11 of 117 TTF functions. The inventory counts distinct `SDL_*` and `TTF_*` function declarations marked `SDL_DECLSPEC` and `SDLCALL` in the installed public headers. [SDL declarations](src/raw.at) · [TTF declarations](src/ttf/native.at)
 
 | Area | Available in At | Remaining examples |
 | --- | --- | --- |
-| Video and 2D rendering | Window/renderer lifetime, drawing, color, scaling, texture rotation and BMP round trips | Render targets, custom geometry, general surface formats and GPU commands |
+| Video and 2D rendering | Window/renderer lifetime, drawing, color, scaling, texture creation, pixel uploads, rotation and BMP round trips | Render targets, custom geometry, general surface formats and GPU commands |
 | Input and events | Poll, wait, push, event filters, keyboard state, gamepad enumeration and virtual controls | Mouse and touch events, richer window events and gamepad remapping |
 | Text | Font lifetime, renderer text engines, UTF-8 text creation, updates, measurements and drawing | Shaping controls, font fallback, GPU and surface text engines |
 | Other SDL subsystems | Timers, base path, environment lookup and selected properties | Audio, storage, haptics and camera APIs |

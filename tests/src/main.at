@@ -62,7 +62,44 @@ virtualPad := (): Bool throws $sdl.Error =>
     id := $sdl.attachVirtualJoystick(&device)?
     openPad(id) ?: *: $sdl.detachVirtualJoystick(id)?
 
-checkEventsAndPad := (): Int throws $sdl.Error =>
+upload := (r: ~$sdl.Renderer@, texture: ~$sdl.Texture@): Bool throws $sdl.Error =>
+    bytes: U8[8] := [255, 0, 0, 255, 0, 0, 255, 255]
+    $sdl.updateTexture(texture, 0, bytes, 8)?
+    area: $sdl.Rect := {x = 1, y = 0, w = 1, h = 1}
+    $sdl.updateTexture(texture, &area, bytes, 4)?
+    $sdl.renderTexture(r, texture, 0, 0)?
+    $sdl.renderPresent(r)?
+
+invalidSize := (r: ~$sdl.Renderer@): Bool throws $sdl.Error =>
+    t := $sdl.createTexture(r, $sdl.PixelFormatRGBA32, $sdl.TextureAccessStatic, -1, 1)?
+    $sdl.destroyTexture(t)
+    false
+
+invalidUpload := (): Bool throws $sdl.Error =>
+    $sdl.updateTexture(0, 0, 0, 0) ?:
+        *: $sdl.clearError()
+    false
+
+textures := (r: ~$sdl.Renderer@): Bool throws $sdl.Error =>
+    rejected := invalidSize(r) ?:
+        $sdl.Error: (e: $sdl.Error) =>
+            $string.strcmp(e.operation, "SDL_CreateTexture") == 0 and e.message[0] != 0
+    invalid := invalidUpload() ?:
+        $sdl.Error: (e: $sdl.Error) =>
+            $string.strcmp(e.operation, "SDL_UpdateTexture") == 0 and e.message[0] != 0
+    texture := $sdl.createTexture(r, $sdl.PixelFormatRGBA32, $sdl.TextureAccessStreaming, 2, 1)?
+    ok := upload(r, texture) ?: *: $sdl.destroyTexture(texture)
+    ok and rejected and invalid
+
+video := (): Bool throws $sdl.Error =>
+    pair := $sdl.createWindowAndRenderer("Texture upload", 16, 8, 0)?
+    textures(pair.renderer) ?: *:
+        $sdl.destroyRenderer(pair.renderer)
+        $sdl.destroyWindow(pair.window)
+
+checkBinding := (): Int throws $sdl.Error =>
+    unless video()?:
+        return 1
     status := exercise()?
     pad := virtualPad()?
     rejected := fillQueue() ?:
@@ -71,8 +108,8 @@ checkEventsAndPad := (): Int throws $sdl.Error =>
     status if rejected and pad else 1
 
 run := (): Int throws $sdl.Error =>
-    $sdl.init($sdl.InitEvents | $sdl.InitGamepad)?
-    checkEventsAndPad() ?: *: $sdl.quit()
+    $sdl.init($sdl.InitVideo | $sdl.InitEvents | $sdl.InitGamepad)?
+    checkBinding() ?: *: $sdl.quit()
 
 run() ?:
     $sdl.Error: (e: $sdl.Error): Int =>
