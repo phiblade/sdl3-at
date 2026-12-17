@@ -1,9 +1,14 @@
+import * as core from "../checked"
+import * as raw from "../raw"
+
+import * as native from "./native"
+
 alias TextEngine = native.TTF_TextEngine
 alias Font = native.TTF_Font
 alias Text = native.TTF_Text
-alias check = $sdlCore.checked.check
-alias OutputSize = $sdlCore.checked.OutputSize
-alias Error = $sdlCore.checked.Error
+alias check = core.check
+alias OutputSize = core.OutputSize
+alias Error = core.Error
 
 init := (): Void throws Error =>
     check(native.TTF_Init(), "TTF_Init")?
@@ -11,17 +16,17 @@ init := (): Void throws Error =>
 openFont := (file: CChar@, points: Float): ~Font@ throws Error =>
     font := native.TTF_OpenFont(file, points)
     check(font != 0, "TTF_OpenFont")?
-    font
+    return font
 
-createRendererTextEngine := (renderer: ~$sdlCore.raw.SDL_Renderer@): ~TextEngine@ throws Error =>
+createRendererTextEngine := (renderer: ~raw.SDL_Renderer@): ~TextEngine@ throws Error =>
     engine := native.TTF_CreateRendererTextEngine(renderer)
     check(engine != 0, "TTF_CreateRendererTextEngine")?
-    engine
+    return engine
 
 createText := (engine: ~TextEngine@, font: ~Font@, text: CChar@): ~Text@ throws Error =>
     result := native.TTF_CreateText(engine, font, text, 0)
     check(result != 0, "TTF_CreateText")?
-    result
+    return result
 
 setText := (text: ~Text@, value: CChar@): Void throws Error =>
     check(native.TTF_SetTextString(text, value, 0), "TTF_SetTextString")?
@@ -30,7 +35,7 @@ textSize := (text: ~Text@): OutputSize throws Error =>
     width: ~Int := 0
     height: ~Int := 0
     check(native.TTF_GetTextSize(text, &width, &height), "TTF_GetTextSize")?
-    {width, height}
+    return {width, height}
 
 drawText := (text: ~Text@, x: Float, y: Float): Void throws Error =>
     check(native.TTF_DrawRendererText(text, x, y), "TTF_DrawRendererText")?
