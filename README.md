@@ -38,6 +38,8 @@ Each checked call uses SDL’s return value to detect failure. On failure, `$sdl
 
 `$sdl.pushEvent(event)?` returns `true` when SDL queues the event. It returns `false` when SDL declines it without a diagnostic, such as when a filter rejects it. A queue error with a diagnostic throws `$sdl.Error`. An unset environment variable is also ordinary absence and `$sdl.getEnv(name)` returns a null pointer.
 
+Read the two sticks independently with `gamepadAxis` using `PadLeftX`, `PadLeftY`, `PadRightX` and `PadRightY`. Compare keyboard event keys with `KeyUp`, `KeyDown`, `KeyLeft` and `KeyRight` for the arrow keys.
+
 `gamepadJoystick(pad)?` borrows the underlying joystick while its gamepad is open. `setVirtualAxis` and `setVirtualButton` raise checked errors on failure. Call `updateGamepads()` to publish the new virtual state before sampling it.
 
 `getGamepads()?` returns an owned list of IDs, including an empty list when no gamepads are connected. Release it with `freeGamepads`. Each successful `openGamepad(id)?` also needs a matching `closeGamepad`. `findOpenGamepad(id)` borrows a handle and returns zero when none is open.

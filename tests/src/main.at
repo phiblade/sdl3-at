@@ -48,9 +48,14 @@ fillQueue := (): Bool throws sdl.Error =>
 sample := (pad: ~sdl.Gamepad@): Bool throws sdl.Error =>
     joystick := sdl.gamepadJoystick(pad)?
     sdl.setVirtualAxis(joystick, sdl.PadLeftX, 1234)?
+    sdl.setVirtualAxis(joystick, sdl.PadLeftY, -5678)?
+    sdl.setVirtualAxis(joystick, sdl.PadRightX, -23456)?
+    sdl.setVirtualAxis(joystick, sdl.PadRightY, 17500)?
     sdl.setVirtualButton(joystick, sdl.PadSouth, true)?
     sdl.updateGamepads()
-    sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadButton(pad, sdl.PadSouth)
+    left := sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadAxis(pad, sdl.PadLeftY) == -5678
+    right := sdl.gamepadAxis(pad, sdl.PadRightX) == -23456 and sdl.gamepadAxis(pad, sdl.PadRightY) == 17500
+    left and right and sdl.gamepadButton(pad, sdl.PadSouth)
 
 openPad := (id: U32): Bool throws sdl.Error =>
     pad := sdl.openGamepad(id)?
