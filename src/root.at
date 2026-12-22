@@ -1,3 +1,7 @@
+import * as checked from "./checked"
+import * as events from "./events"
+import * as raw from "./raw"
+
 alias SDL_Window = raw.SDL_Window
 alias SDL_Renderer = raw.SDL_Renderer
 alias SDL_Texture = raw.SDL_Texture

@@ -1,3 +1,6 @@
+import * as checked from "./checked"
+import * as native from "./native"
+
 alias Font = native.TTF_Font
 alias TextEngine = native.TTF_TextEngine
 alias Text = native.TTF_Text
