@@ -5,14 +5,14 @@ import * as sdl from "sdl"
 
 missing := (): Bool throws sdl.Error =>
     sdl.loadBMP("this-file-does-not-exist.bmp") ?*: sdl.clearError()
-    false
+    return false
 
 reject := (data: ~Void@, event: ~sdl.Event@): Bool => false
 accept := (data: ~Void@, event: ~sdl.Event@): Bool => true
 
 invalidGamepad := (): Bool throws sdl.Error =>
     sdl.openGamepad(0)?
-    false
+    return false
 
 exercise := (): Int throws sdl.Error =>
     preserved := missing() ?:
@@ -26,7 +26,7 @@ exercise := (): Int throws sdl.Error =>
     badRotation := sdl.renderTextureRotated(0, 0, 0, 0, 90, 0, sdl.FlipHorizontal) ?:
         sdl.Error: (e: sdl.Error) =>
             string.strcmp(e.operation, "SDL_RenderTextureRotated") == 0
-    unless preserved and rejectedPad and badSize.width == -1 and badRotation:
+    return unless preserved and rejectedPad and badSize.width == -1 and badRotation:
         1
     else:
         # A missing environment variable is ordinary absence. Successful calls may leave a stale error.
@@ -43,7 +43,7 @@ fillQueue := (): Bool throws sdl.Error =>
     event: ~sdl.Event := {type = sdl.EventQuit}
     for _ from 0 to 65536:
         sdl.pushEvent(&event)?
-    false
+    return false
 
 sample := (pad: ~sdl.Gamepad@): Bool throws sdl.Error =>
     joystick := sdl.gamepadJoystick(pad)?
@@ -55,11 +55,11 @@ sample := (pad: ~sdl.Gamepad@): Bool throws sdl.Error =>
     sdl.updateGamepads()
     left := sdl.gamepadAxis(pad, sdl.PadLeftX) == 1234 and sdl.gamepadAxis(pad, sdl.PadLeftY) == -5678
     right := sdl.gamepadAxis(pad, sdl.PadRightX) == -23456 and sdl.gamepadAxis(pad, sdl.PadRightY) == 17500
-    left and right and sdl.gamepadButton(pad, sdl.PadSouth)
+    return left and right and sdl.gamepadButton(pad, sdl.PadSouth)
 
 openPad := (id: U32): Bool throws sdl.Error =>
     pad := sdl.openGamepad(id)?
-    sample(pad) ?*: sdl.closeGamepad(pad)
+    return sample(pad) ?*: sdl.closeGamepad(pad)
 
 virtualPad := (): Bool throws sdl.Error =>
     device: sdl.VirtualJoystickDesc := {
@@ -69,7 +69,7 @@ virtualPad := (): Bool throws sdl.Error =>
         nbuttons = 15
     }
     id := sdl.attachVirtualJoystick(&device)?
-    openPad(id) ?*: sdl.detachVirtualJoystick(id)?
+    return openPad(id) ?*: sdl.detachVirtualJoystick(id)?
 
 upload := (r: ~sdl.Renderer@, texture: ~sdl.Texture@): Bool throws sdl.Error =>
     bytes: U8[8] := [255, 0, 0, 255, 0, 0, 255, 255]
@@ -77,16 +77,16 @@ upload := (r: ~sdl.Renderer@, texture: ~sdl.Texture@): Bool throws sdl.Error =>
     area: sdl.Rect := {x = 1, y = 0, w = 1, h = 1}
     sdl.updateTexture(texture, &area, bytes, 4)?
     sdl.renderTexture(r, texture, 0, 0)?
-    sdl.renderPresent(r)?
+    return sdl.renderPresent(r)?
 
 invalidSize := (r: ~sdl.Renderer@): Bool throws sdl.Error =>
     t := sdl.createTexture(r, sdl.PixelFormatRGBA32, sdl.TextureAccessStatic, -1, 1)?
     sdl.destroyTexture(t)
-    false
+    return false
 
 invalidUpload := (): Bool throws sdl.Error =>
     sdl.updateTexture(0, 0, 0, 0) ?*: sdl.clearError()
-    false
+    return false
 
 textures := (r: ~sdl.Renderer@): Bool throws sdl.Error =>
     rejected := invalidSize(r) ?:
@@ -97,11 +97,11 @@ textures := (r: ~sdl.Renderer@): Bool throws sdl.Error =>
             string.strcmp(e.operation, "SDL_UpdateTexture") == 0 and e.message[0] != 0
     texture := sdl.createTexture(r, sdl.PixelFormatRGBA32, sdl.TextureAccessStreaming, 2, 1)?
     ok := upload(r, texture) ?*: sdl.destroyTexture(texture)
-    ok and rejected and invalid
+    return ok and rejected and invalid
 
 video := (): Bool throws sdl.Error =>
     pair := sdl.createWindowAndRenderer("Texture upload", 16, 8, 0)?
-    textures(pair.renderer) ?*:
+    return textures(pair.renderer) ?*:
         sdl.destroyRenderer(pair.renderer)
         sdl.destroyWindow(pair.window)
 
@@ -113,14 +113,14 @@ checkBinding := (): Int throws sdl.Error =>
     rejected := fillQueue() ?:
         sdl.Error: (e: sdl.Error) =>
             string.strcmp(e.operation, "SDL_PushEvent") == 0 and e.message[0] != 0
-    status if rejected and pad else 1
+    return status if rejected and pad else 1
 
 run := (): Int throws sdl.Error =>
     sdl.init(sdl.InitVideo | sdl.InitEvents | sdl.InitGamepad)?
-    checkBinding() ?*: sdl.quit()
+    return checkBinding() ?*: sdl.quit()
 
 run() ?:
     sdl.Error: (e: sdl.Error): Int =>
         stdio.fputs(e.operation, stdio.stderr)
         stdio.fputs(e.message, stdio.stderr)
-        1
+        return 1
